@@ -993,10 +993,509 @@
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
-  </style>
+  
+    /* === V2 CLEAN & SMART RESULTS STYLES === */
+    .vol-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #EDF4F1;
+      color: #165B4B;
+      border: 1px solid #D3E6DF;
+    }
+
+    .profile-card {
+      padding: 18px 18px;
+    }
+
+    .profile-summary {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 11px;
+    }
+
+    .product-card {
+      padding: 11px 12px;
+      gap: 11px;
+    }
+
+    .prod-img-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+    }
+
+    .prod-title {
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .prod-reason {
+      font-size: 11.7px;
+      line-height: 1.62;
+    }
+
+    .section-count-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Collapsible Optional Extras Accordion */
+    details.extras-accordion {
+      background: var(--surface);
+      border: 1.5px dashed #C7D4CF;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.extras-accordion[open] {
+      border-style: solid;
+      border-color: #BBD0C8;
+    }
+
+    details.extras-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F6F9F7;
+    }
+
+    details.extras-accordion summary::-webkit-details-marker { display: none; }
+
+    .extras-sum-title {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .extras-sum-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .extras-chevron {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .extras-body {
+      padding: 12px 13px 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .routine-note-box {
+      margin-top: 10px;
+      background: #F5F9F7;
+      border: 1px solid #D6E7E0;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 11.8px;
+      color: #214B3F;
+      line-height: 1.7;
+    }
+
+    /* === V3 ULTRA-FRIENDLY UX, VISUAL GRIDS, SWATCHES & SOUND === */
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sound-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.9);
+    }
+
+    .sound-btn.muted {
+      background: #F3F4F4;
+      color: #93A09B;
+      opacity: 0.78;
+    }
+
+    /* Tactile spring animation on option tap */
+    .option-btn {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-btn:active {
+      transform: scale(0.975);
+    }
+
+    .option-btn.pop-anim {
+      animation: softPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes softPop {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    /* 2-Column Visual Grid Layout (Concerns, Age, Body) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tile-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 12px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tile-btn:hover {
+      border-color: #9CC5B9;
+      background: #FCFDFC;
+    }
+
+    .tile-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tile-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 5px 15px rgba(27, 107, 88, 0.12);
+    }
+
+    .tile-btn.span-full {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      padding: 12px 14px;
+      gap: 11px;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .tile-btn.selected .tile-icon {
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(27, 107, 88, 0.12);
+    }
+
+    .tile-check {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      border: 1.5px solid #CBD4D0;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .tile-btn.single-tile .tile-check {
+      border-radius: 50%;
+    }
+
+    .tile-btn.selected .tile-check {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tile-label {
+      font-size: 13.4px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .tile-desc {
+      font-size: 11.4px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    /* Step 4 Dual Visual Picker (Makeup + Real Color Swatches) */
+    .dual-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sub-q-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-q-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .binary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .binary-btn {
+      font-family: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .binary-btn:active { transform: scale(0.96); }
+
+    .binary-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 5px 14px rgba(27, 107, 88, 0.12);
+    }
+
+    .binary-emoji {
+      font-size: 23px;
+      line-height: 1.1;
+    }
+
+    .binary-title {
+      font-size: 13.2px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .binary-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      font-family: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 7px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .swatch-btn:active { transform: scale(0.95); }
+
+    .swatch-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 5px 14px rgba(27, 107, 88, 0.14);
+    }
+
+    .swatch-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .swatch-circle.colorless {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E6F4F0 55%, #D2EAE3 100%);
+      border-color: #BBD8CE;
+    }
+
+    .swatch-circle.light {
+      background: linear-gradient(135deg, #F4DEC8 0%, #E4C3A3 100%);
+    }
+
+    .swatch-circle.dark {
+      background: linear-gradient(135deg, #D5AA82 0%, #B8845B 100%);
+    }
+
+    .swatch-btn.selected .swatch-circle {
+      color: #165949;
+      border-color: var(--primary);
+    }
+
+    .swatch-btn.selected .swatch-circle.dark {
+      color: #FFFFFF;
+    }
+
+    .swatch-title {
+      font-size: 12.8px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .swatch-sub {
+      font-size: 10.6px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* Tier badge variants on Step 6 */
+    .tier-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tier-pill.eco {
+      background: #E8F4F0;
+      color: #135042;
+    }
+
+    .tier-pill.vip {
+      background: #FFF3D8;
+      color: #875A08;
+    }
+
+    /* Celebratory Sparkle Burst on Results Reveal */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 250;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      opacity: 0;
+      animation: sparkleFall var(--dur, 1.35s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleFall {
+      0% { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 1; }
+      75% { opacity: 0.95; }
+      100% { transform: translateY(82vh) translateX(var(--dx, 0px)) rotate(520deg) scale(0.5); opacity: 0; }
+    }
+
+    /* Multi-select counter pill */
+    .counter-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 360px) {
+      .swatch-grid { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+</style>
 </head>
 <body>
   <div id="toast" class="toast">متن سفارش آماده کپی شد ✓</div>
+  <div id="sparkleLayer" class="sparkle-layer" aria-hidden="true"></div>
 
   <div class="app-shell">
     <header class="topbar">
@@ -1007,9 +1506,12 @@
             <path d="M368 106 C373 148 384 159 426 164 C384 169 373 180 368 222 C363 180 352 169 310 164 C352 159 363 148 368 106 Z" fill="#FCE4A6"/>
           </svg>
         </span>
-        <span>مشاوره هوشمند پوست با هوش مصنوعی</span>
+        <span>مشاوره هوشمند پوست</span>
       </div>
-      <div id="stepBadge" class="step-badge">مرحله ۱ از ۷</div>
+      <div class="topbar-right">
+        <div id="stepBadge" class="step-badge">مرحله ۱ از ۷</div>
+        <button id="soundToggleBtn" type="button" class="sound-btn" onclick="toggleSound()" title="قطع / وصل افکت صوتی" aria-label="تنظیم صدا">🔊</button>
+      </div>
     </header>
 
     <div id="progressWrap" class="progress-wrap">
@@ -1027,29 +1529,29 @@
             <circle cx="404" cy="222" r="11" fill="#FCE4A6" fill-opacity="0.92"/>
           </svg>
         </div>
-        <div class="eyebrow">✨ تحلیل رایگان • دقیق و اختصاصی</div>
-        <h1>روتین دقیق پوستت رو در ۴۵ ثانیه پیدا کن</h1>
+        <div class="eyebrow">✨ تست سریع، ساده و کاملاً رایگان</div>
+        <h1>پوستت چی نیاز داره؟ در ۴۵ ثانیه پیداش کن!</h1>
         <p class="welcome-sub">
-          کافیه به چند سوال تستی کوتاه درباره وضعیت پوستت جواب بدی تا سیستم هوشمند ما دقیقاً متناسب با <strong>تیپ پوستی، دغدغه‌ها و بودجه‌ات</strong>، بهترین محصولات اصل <strong>MND</strong> و <strong>Blackberry</strong> همراه با برنامه مصرف صبح و شب رو برات انتخاب کنه.
+          فقط به ۷ سوال کوتاه و راحت جواب بده تا سیستم هوشمند ما دقیقاً متناسب با <strong>تیپ پوست، هدفت و بودجه‌ات</strong>، بهترین روتین اصل <strong>MND</strong> و <strong>Blackberry</strong> رو برات بچینه 🌿
         </p>
 
         <div class="trust-grid">
           <div class="trust-item">
             <span class="trust-icon">⚡</span>
-            <span>پاسخ در ۴۵ ثانیه</span>
+            <span>فقط ۴۵ ثانیه</span>
           </div>
           <div class="trust-item">
-            <span class="trust-icon">🌿</span>
-            <span>متناسب با بودجه</span>
+            <span class="trust-icon">🎯</span>
+            <span>دقیق و شخصی</span>
           </div>
           <div class="trust-item">
-            <span class="trust-icon">📋</span>
+            <span class="trust-icon">🗓️</span>
             <span>روتین صبح و شب</span>
           </div>
         </div>
 
         <button class="btn-primary" onclick="startQuiz()">
-          <span>شروع مشاوره رایگان</span>
+          <span>بزن بریم! شروع تست رایگان</span>
           <span>←</span>
         </button>
       </div>
@@ -1064,12 +1566,12 @@
     <section id="screen-analyzing" class="screen">
       <div class="card analyzing-card">
         <div class="spinner-ring"></div>
-        <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">در حال تحلیل هوشمند پوست شما...</h2>
-        <p style="font-size: 13px; color: var(--text-muted);">بررسی فرمولاسیون و انتخاب دقیق‌ترین ترکیبات متناسب با شرایط شما</p>
+        <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">داریم روتین اختصاصیت رو می‌چینیم... ✨</h2>
+        <p style="font-size: 13px; color: var(--text-muted);">بررسی ترکیبات، ایمنی پوست و انتخاب بهترین گزینه‌ها</p>
         <div class="analyze-steps">
-          <div id="aStep1" class="a-step"><span>○</span> تشخیص شاخص تیپ پوستی و سطح حساسیت</div>
-          <div id="aStep2" class="a-step"><span>○</span> تطبیق ترکیبات فعال MND و Blackberry با اولویت‌های شما</div>
-          <div id="aStep3" class="a-step"><span>○</span> طراحی برنامه مصرف صبح، شب و لیست سفارش اختصاصی</div>
+          <div id="aStep1" class="a-step"><span>○</span> تشخیص دقیق تیپ پوستی و سطح ایمنی</div>
+          <div id="aStep2" class="a-step"><span>○</span> انتخاب ترکیبات اصل MND و Blackberry برای هدف تو</div>
+          <div id="aStep3" class="a-step"><span>○</span> چیدن برنامه مصرف صبح و شب بدون تداخل</div>
         </div>
       </div>
     </section>
@@ -1087,7 +1589,7 @@
         <span>استعلام قیمت و ثبت سفارش در ایتا</span>
         <span id="selectedCountBadge">(۰ محصول)</span>
       </button>
-      <div class="sticky-note">با لمس دکمه بالا، لیست اختصاصی شما آماده شده و مستقیم به پی‌وی ایتا هدایت می‌شوید</div>
+      <div class="sticky-note">لیست اختصاصیت با یک لمس آماده و مستقیم به پی‌وی ایتا ارسال می‌شه</div>
     </div>
   </div>
 
@@ -1096,11 +1598,11 @@
     <div class="modal-sheet">
       <div class="modal-title">✅ لیست اختصاصی شما آماده و کپی شد!</div>
       <div class="modal-sub">
-        روی دکمه نارنجی زیر بزنید تا پی‌وی ایتا (<strong>@golyass3554</strong>) باز شود. اگر متن به‌صورت خودکار داخل کادر پیام نبود، فقط در کادر چت <strong>جای‌گذاری (Paste)</strong> کنید و ارسال بزنید:
+        روی دکمه نارنجی زیر بزن تا پی‌وی ایتا (<strong>@golyass3554</strong>) باز بشه. اگر متن خودکار داخل کادر پیام نبود، فقط <strong>جای‌گذاری (Paste)</strong> کن و بفرست:
       </div>
       <div id="msgPreview" class="msg-preview"></div>
       <div class="modal-actions">
-        <a id="eitaaDirectLink" href="https://eitaa.com/golyass3554" target="_blank" rel="noopener" class="eitaa-btn">
+        <a id="eitaaDirectLink" href="https://eitaa.com/golyass3554" target="_blank" rel="noopener" class="eitaa-btn" onclick="SFX.cta()">
           <span>ورود به پی‌وی ایتا و ارسال سفارش</span>
           <span>←</span>
         </a>
@@ -1114,14 +1616,194 @@
 
   <script>
     const EITAA_USERNAME = 'golyass3554';
-    const CATALOG = {"21951": {"code": "21951", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21951_304x304_20a694e8-ab38-4ee5-b09c-16c7f3752517.webp", "role": "شوینده ملایم صورت", "time": "both", "benefit": "پاکسازی عمقی منافذ بدون ایجاد خشکی، تقویت آنتی‌اکسیدان‌های پوست و حفظ تعادل طبیعی پوست معمولی (فاقد سولفات و پارابن)."}, "21952": {"code": "21952", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21952_304x304_d2cbcacc-6979-4cfc-a562-01b554c141c1.webp", "role": "شوینده کنترل‌کننده چربی", "time": "both", "benefit": "پاکسازی منافذ، کنترل ترشح چربی اضافه (سبوم) و کاهش احتمال ایجاد جوش و منافذ باز در پوست چرب (فاقد سولفات)."}, "21953": {"code": "21953", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21953_304x304_926e5ed1-cd78-44c2-a31d-b978f8a8acdc.webp", "role": "شوینده آبرسان پوست خشک", "time": "both", "benefit": "پاکسازی ملایم آلودگی‌ها همراه با افزایش رطوبت پوست و جلوگیری از کشیدگی و تبخیر آب سطحی پوست خشک."}, "21954": {"code": "21954", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21954_304x304_ab4f0cd2-3bad-4286-98f7-9d9b30e69240.webp", "role": "شوینده ضدالتهاب پوست حساس", "time": "both", "benefit": "فرمولاسیون بسیار ملایم بدون سولفات و پارابن برای پاکسازی بدون سوزش، کاهش التهاب و کمک به ترمیم سد دفاعی پوست حساس."}, "21897": {"code": "21897", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست چرب با براش سیلیکونی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21897_304x304_79cf5b88-28cb-4c91-abe4-3f5ad925779c.webp", "role": "شوینده براش‌دار پاکسازی عمقی", "time": "both", "benefit": "مجهز به براش سیلیکونی نرم برای ماساژ و تخلیه عمقی منافذ باز، کنترل چربی اضافه و پیشگیری از آکنه."}, "21944": {"code": "21944", "brand": "MND", "title": "فوم شستشوی صورت ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21944_304x304_77698921-6603-4350-b004-756111a28a41.webp", "role": "فوم شستشوی آنتی‌باکتریال", "time": "both", "benefit": "بافت فومی بسیار سبک با خاصیت آنتی‌باکتریال برای کنترل چربی مازاد ناحیه T و کاهش درخشش پوست."}, "21945": {"code": "21945", "brand": "MND", "title": "فوم شستشوی صورت ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21945_304x304_64bd874a-c700-46ba-bbb6-2f8c95fb4382.webp", "role": "فوم شستشوی مرطوب‌کننده", "time": "both", "benefit": "پاکسازی ابریشمی پوست خشک همراه با خاصیت ضدالتهاب و بهبود رطوبت‌رسانی بدون احساس کشیدگی."}, "21946": {"code": "21946", "brand": "MND", "title": "فوم شستشوی صورت ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21946_304x304_caef31a6-dc98-45cc-a064-8c13a722fa7d.webp", "role": "فوم شستشوی التیام‌بخش", "time": "both", "benefit": "بافت فومی فوق‌العاده لطیف برای کاهش التهاب، جلوگیری از تحریک پوستی و ترمیم لایه بیرونی پوست حساس."}, "21947": {"code": "21947", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21947_304x304_aad5c0b3-d1df-401e-b934-6fe4e7a62bc7.webp", "role": "پاک‌کننده آرایش (میسلارواتر)", "time": "night", "benefit": "پاکسازی ملایم آرایش صورت، چشم و لب همراه با آبرسانی مؤثر و محافظت در برابر آلودگی‌های محیطی."}, "21948": {"code": "21948", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21948_304x304_264da9fe-9d72-4539-979c-edc81ffa5219.webp", "role": "پاک‌کننده آرایش پوست چرب", "time": "night", "benefit": "پاک کردن کامل آرایش و آلودگی‌ها از صورت، چشم و لب ضمن کمک به کاهش تولید چربی اضافه پوست."}, "21949": {"code": "21949", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21949_304x304_17ed6f5e-1b4d-4c19-a1e7-706317e7ce15.webp", "role": "پاک‌کننده آرایش پوست خشک", "time": "night", "benefit": "حذف کامل آرایش و آلودگی‌ها بدون ایجاد خشکی، همراه با رطوبت‌رسانی مؤثر برای صورت، چشم و لب."}, "21950": {"code": "21950", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21950_304x304_65b73b4c-08a0-4679-907c-857e6f6d179a.webp", "role": "پاک‌کننده آرایش پوست حساس", "time": "night", "benefit": "پاکسازی بسیار ملایم آرایش صورت، چشم و لب بدون ایجاد قرمزی، سوزش یا تحریک پوست‌های واکنش‌پذیر."}, "21939": {"code": "21939", "brand": "MND", "title": "تونر صورت محافظت کننده پوست صورت ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21939_304x304_3be95a91-7578-4f3e-9a1e-e1f6cd5ebdac.webp", "role": "تونر تنظیم‌کننده pH پوست", "time": "both", "benefit": "تنظیم pH پوست پس از شستشو، محافظت در برابر آلودگی و چندبرابر کردن قدرت جذب سرم‌ها و کرم‌های بعدی."}, "21940": {"code": "21940", "brand": "MND", "title": "تونر صورت متعادل کننده سبوم پوست ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21940_304x304_f1edf87e-6318-4c9e-812e-663fff58b3b9.webp", "role": "تونر متعادل‌کننده سبوم", "time": "both", "benefit": "تنظیم pH، جمع‌کننده ظاهری منافذ باز و متعادل‌سازی ترشح چربی پوست برای جلوگیری از براق شدن صورت."}, "21941": {"code": "21941", "brand": "MND", "title": "تونر صورت آبرسان پوست ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21941_304x304_f2cae1f0-7811-4c27-a8ff-9bb2b159652c.webp", "role": "تونر آبرسان عمقی", "time": "both", "benefit": "تنظیم pH پوست خشک بلافاصله پس از شستشو و تزریق لایه اول رطوبت برای جذب بهتر آبرسان و سرم."}, "21942": {"code": "21942", "brand": "MND", "title": "تونر صورت تقویت کننده پوست ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21942_304x304_0813c15e-92f5-44be-a892-fb8ef6d2cd45.webp", "role": "تونر تقویت‌کننده و آرام‌بخش", "time": "both", "benefit": "تنظیم pH پوست حساس، کمک به کاهش التهابات و قرمزی و تقویت سد محافظتی پوست."}, "21965": {"code": "21965", "brand": "MND", "title": "کرم آبرسان ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21965_304x304_0f83d2ce-2803-415c-9070-4b154cc12f81.webp", "role": "کرم آبرسان عمقی (هیالورونیک)", "time": "both", "benefit": "تحریک تولید اسید هیالورونیک طبیعی پوست، حفظ الاستیسیته و شادابی و جلوگیری از تبخیر آب در طول روز."}, "21973": {"code": "21973", "brand": "MND", "title": "کرم مرطوب کننده ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21973_304x304_c85f5127-a695-41de-ad0b-f7b78c46320d.webp", "role": "کرم مرطوب‌کننده متعادل", "time": "both", "benefit": "حفظ رطوبت و لایه لیپیدی سالم پوست معمولی و مراقبت از ساختار سلولی در برابر آلودگی."}, "21974": {"code": "21974", "brand": "MND", "title": "کرم مرطوب کننده ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21974_304x304_f79483d6-1bff-44ac-88fd-81c27d6f60d3.webp", "role": "کرم مرطوب‌کننده مغذی پوست خشک", "time": "both", "benefit": "ترمیم لایه آب‌گریز سطح پوست، کاهش شدید تبخیر آب و رفع احساس کشیدگی و پوسته‌پوسته شدن."}, "21982": {"code": "21982", "brand": "MND", "title": "بالم مرطوب کننده ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21982_304x304_f3911b75-8d80-4c2d-a040-a20b245dadb6.webp", "role": "بالم مرطوب‌کننده و ترمیم‌کننده", "time": "both", "benefit": "کاهش ترکیبات التهاب‌زا، افزایش رطوبت و بازسازی لایه فوقانی پوست‌های حساس و آسیب‌پذیر."}, "21918": {"code": "21918", "brand": "MND", "title": "ژل-کرم آبرسان ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21918_304x304_f0ab1148-f927-4b1c-98be-d4429b9dd5d9.webp", "role": "ژل-کرم آبرسان سبک (فاقد چربی)", "time": "both", "benefit": "بافت بسیار سبک و زودجذب با روغن مانوکا و هیالورونیک اسید؛ آبرسانی کامل پوست چرب بدون سنگینی یا ایجاد جوش."}, "21910": {"code": "21910", "brand": "MND", "title": "سرم آبرسان ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21910_304x304_491ccffb-ce42-4c1a-9a78-583e326de6df.webp", "role": "سرم آبرسان تخصصی پوست چرب", "time": "both", "benefit": "رطوبت‌رسانی عمقی با لایه‌برداری بسیار ملایم برای جلوگیری از دهیدراته شدن و پیشگیری از جوش و آکنه."}, "21920": {"code": "21920", "brand": "MND", "title": "کرم نرم کننده حاوی 5% اوره ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21920_304x304_b08f17f0-2ea9-49d0-a872-d82c7beb53ff.webp", "role": "کرم نرم‌کننده قوی حاوی ۵٪ اوره", "time": "night", "benefit": "رطوبت‌رسانی عمیق و ترمیم سریع زبری و پوسته‌پوسته شدن شدید در پوست‌های خیلی خشک."}, "22044": {"code": "22044", "brand": "MND", "title": "روغن نرم کننده پوست ام ان دی مناسب پوست خشک و معمولی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22044_304x304_00619f0e-258a-436c-87bf-2fc251be2797.webp", "role": "روغن نرم‌کننده و آنتی‌اکسیدان پوست", "time": "night", "benefit": "حاوی روغن هسته انگور و انار (۱۰۰٪ فاقد نگهدارنده) برای بازسازی لایه محافظ، نرمی مخملی و جلوگیری از تبخیر آب."}, "22000": {"code": "22000", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بی رنگ ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22000_304x304_ed47710b-930e-41f9-95e4-2bff934b1ba4.webp", "role": "ضدآفتاب بی‌رنگ با حفاظت بالا", "time": "morning", "benefit": "محافظت کامل در برابر اشعه UVA/UVB، مادون قرمز و نور آبی موبایل و لپ‌تاپ با بافت مناسب پوست معمولی."}, "22001": {"code": "22001", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ روشن ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22001_304x304_8152b18d-cae2-47be-94a0-324577885552.webp", "role": "ضدآفتاب بژ روشن (پوشش طبیعی)", "time": "morning", "benefit": "محافظت حداکثری SPF 90 در برابر آفتاب و نور آبی همراه با رنگدانه طبیعی بژ روشن برای یکدست کردن پوست معمولی."}, "22002": {"code": "22002", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ تیره ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22002_304x304_ce27905c-cb13-439f-9f6b-7cb7bac4c0a3.webp", "role": "ضدآفتاب بژ تیره (پوشش طبیعی)", "time": "morning", "benefit": "محافظت حداکثری SPF 90 در برابر آفتاب و نور آبی همراه با پوشش یکدست و طبیعی بژ تیره برای پوست معمولی."}, "22005": {"code": "22005", "brand": "MND", "title": "لوسیون ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بی رنگ ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22005_304x304_d95ffa82-9e25-44c1-8346-3f1ab647fcb3.webp", "role": "لوسیون ضدآفتاب بی‌رنگ پوست چرب", "time": "morning", "benefit": "بافت لوسیونی سبک و فاقد چربی با کنترل ترشح سبوم؛ محافظت کامل برابر آفتاب و نور آبی بدون برق انداختن پوست."}, "22006": {"code": "22006", "brand": "MND", "title": "لوسیون ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ روشن ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22006_304x304_f3a81c56-5d98-4e6d-9a02-7dc3a9e5dfd9.webp", "role": "لوسیون ضدآفتاب بژ روشن پوست چرب", "time": "morning", "benefit": "کنترل چربی و سبوم در طول روز، حفاظت کامل SPF 90 و ایجاد پوششی مات و طبیعی با رنگ بژ روشن."}, "22007": {"code": "22007", "brand": "MND", "title": "لوسیون ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ تیره ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2025/6/Product/22007_304x304_723a7f7a-2f24-4dea-a63c-0e6ebc8adac8.webp", "role": "لوسیون ضدآفتاب بژ تیره پوست چرب", "time": "morning", "benefit": "فرمول سبک مخصوص پوست چرب با کنترل سبوم، حفاظت کامل SPF 90 و رنگ طبیعی بژ تیره."}, "22010": {"code": "22010", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بی رنگ ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22010_304x304_b33fd80c-2307-4003-a179-af3e82234181.webp", "role": "ضدآفتاب بی‌رنگ آبرسان پوست خشک", "time": "morning", "benefit": "علاوه بر حفاظت کامل برابر UVA/UVB و نور آبی، رطوبت پوست خشک را حفظ کرده و مانع کشیدگی در طول روز می‌شود."}, "22011": {"code": "22011", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ روشن ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22011_304x304_68b56831-c77f-4b38-9fe7-c7140aca2862.webp", "role": "ضدآفتاب بژ روشن پوست خشک", "time": "morning", "benefit": "محافظت کامل SPF 90 همراه با ارتقای رطوبت پوست خشک و رنگ طبیعی بژ روشن بدون ماسیدگی."}, "22012": {"code": "22012", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ تیره ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22012_304x304_0180b05a-e9fd-49ec-8f2d-d7bbabadf101.webp", "role": "ضدآفتاب بژ تیره پوست خشک", "time": "morning", "benefit": "محافظت کامل SPF 90 با فرمول رطوبت‌رسان مخصوص پوست خشک و پوشش یکنواخت بژ تیره."}, "22013": {"code": "22013", "brand": "MND", "title": "کرم ضد آفتاب فیزیکی با فاکتور حفاظتی 20 (SPF 20) ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22013_304x304_8336cda1-7b81-4cc9-8926-fe67464497cc.webp", "role": "ضدآفتاب فیزیکی ایمن پوست حساس", "time": "morning", "benefit": "فیلتر مینرال/فیزیکی بی‌رنگ و بدون تحریک، طراحی‌شده برای کاهش حساسیت پوستی و حفاظت کامل برابر آفتاب و نور آبی."}, "21903": {"code": "21903", "brand": "MND", "title": "کرم ضد آفتاب دور چشم با فاکتور محافظتی 15 ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21903_304x304_8a77ccf7-95ca-4b57-9c6f-a10783bd48f5.webp", "role": "ضدآفتاب تخصصی دور چشم SPF 15", "time": "morning", "benefit": "محافظت اختصاصی از پوست نازک اطراف چشم برابر آفتاب و جلوگیری از تشدید تیرگی و چروک‌های پنجه کلاغی."}, "22014": {"code": "22014", "brand": "MND", "title": "ژل ضد آکنه ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22014_304x304_a7a2756e-dab7-4b78-8cb7-fe482110d909.webp", "role": "ژل ضدآکنه تخصصی پوست چرب", "time": "night", "benefit": "حاوی AHA/BHA، روغن درخت چای و کوجیک اسید؛ رفع انسداد منافذ، کنترل باکتری آکنه و پیشگیری از ماندن جای جوش."}, "22045": {"code": "22045", "brand": "MND", "title": "کرم ضد آکنه ام ان دی مناسب پوست خشک و معمولی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22045_304x304_e9e52a89-c5fd-4979-b1b9-3559e431f91b.webp", "role": "کرم ضدآکنه ملایم پوست خشک و معمولی", "time": "night", "benefit": "تنظیم فلور میکروبی پوست و کاهش التهاب و قرمزی جوش بدون خشک کردن یا پوسته‌ریزی پوست."}, "22036": {"code": "22036", "brand": "MND", "title": "کرم ضد لک ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22036_304x304_c94b7ae5-29e7-4121-8d9a-23e92d8a9199.webp", "role": "کرم ضدلک تخصصی MND", "time": "night", "benefit": "مهار آنزیم تیروزیناز و کاهش تجمع غیریکنواخت ملانین همراه با لایه‌برداری ملایم برای کمرنگ کردن لک‌های پوستی."}, "22046": {"code": "22046", "brand": "MND", "title": "کرم روز روشن کننده پوست ام ان دی با فاکتور حفاظتی در برابر آفتاب 15 مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22046_304x304_79c87942-252e-4672-a6bd-7b8321426775.webp", "role": "کرم روز روشن‌کننده SPF 15", "time": "morning", "benefit": "تنظیم تولید ملانین، شفاف‌سازی تدریجی رنگ پوست و محافظت روزانه در برابر آلودگی و اشعه آفتاب."}, "22047": {"code": "22047", "brand": "MND", "title": "کرم شب روشن کننده پوست ام ان دی مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22047_304x304_d1acc3dc-c307-44bd-8187-6e01a02536ec.webp", "role": "کرم شب روشن‌کننده پوست", "time": "night", "benefit": "کاهش انتقال ملانین در ساعات بازسازی شبانه برای یکدست شدن رنگ پوست و کاهش کدری و تیرگی."}, "21988": {"code": "21988", "brand": "MND", "title": "کرم شب سفت کننده پوست صورت ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21988_304x304_4919d6df-aea6-4e90-b491-69a2b631435a.webp", "role": "کرم شب سفت‌کننده و لیفت صورت", "time": "night", "benefit": "ارتقای انرژی سلولی و افزایش کمیت و کیفیت کلاژن در طول شب برای کاهش افتادگی و خطوط صورت."}, "21989": {"code": "21989", "brand": "MND", "title": "کرم روز سفت کننده پوست صورت ام ان دی با فاکتورحفاظتی در برابر آفتاب 15", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21989_304x304_6ae58f53-a7b1-4cd4-a7e5-a5b2951154f1.webp", "role": "کرم روز سفت‌کننده SPF 15", "time": "morning", "benefit": "افزایش الاستیسیته و سفتی پوست، مهار آنزیم‌های تخریب‌کننده کلاژن و محافظت در برابر آسیب نوری."}, "22154": {"code": "22154", "brand": "MND", "title": "کرم روز مغذی و تقویت کننده پوست ام ان دی با فاکتور حفاظتی 15 مناسب پوست معمولی و خشک", "img": "https://cdn.nafislife.com/nafis//Product/2026/10/22154_304x304_9b0b58cf-9f3d-4227-bb8b-cf2336194eb0.webp", "role": "کرم روز مغذی و تقویت‌کننده SPF 15", "time": "morning", "benefit": "تامین امگا ۳ و ۶ و تحریک تولید سرامیدهای طبیعی برای تغذیه عمقی پوست خشک و معمولی در طول روز."}, "22161": {"code": "22161", "brand": "MND", "title": "کرم شب مغذی و تقویت کننده پوست ام ان دی مناسب پوست معمولی و خشک", "img": "https://cdn.nafislife.com/nafis//Product/2026/10/22161_304x304_e28592fa-87db-4323-8168-be04f1c31213.webp", "role": "کرم شب مغذی و تقویت‌کننده پوست", "time": "night", "benefit": "تامین ویتامین‌ها و آنتی‌اکسیدان‌های ضروری در طول شب، ترمیم اپیدرم و افزایش لطافت و شادابی پوست."}, "21902": {"code": "21902", "brand": "MND", "title": "کرم دور چشم ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21902_304x304_3e03cb76-9044-4cda-9853-2976781db29c.webp", "role": "کرم دور چشم MND", "time": "both", "benefit": "کمک به کاهش تیرگی و خطوط ریز زیر چشم، تقویت کلاژن‌سازی، آبرسانی و افزایش ضخامت پوست لطیف دور چشم."}, "21983": {"code": "21983", "brand": "MND", "title": "کرم کاهش دهنده قرمزی پوست ام ان دی حاوی سرامید", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21983_304x304_75608150-0f90-4325-9db2-d2940d6ced19.webp", "role": "کرم کاهش‌دهنده قرمزی حاوی سرامید", "time": "both", "benefit": "حاوی سرامید AP/NP، امگا ۳، ۶ و ۹ و عصاره گل همیشه‌بهار برای تسکین فوری قرمزی، خشکی و بازسازی سد پوستی."}, "21990": {"code": "21990", "brand": "MND", "title": "کرم حاوی %10 میموزا ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21990_304x304_c1231aed-310f-49c9-9d09-af5d9cf7438e.webp", "role": "کرم ترمیم‌کننده حاوی ۱۰٪ میموزا", "time": "both", "benefit": "آرامش‌بخشی سریع به پوست ملتهب، کاهش سرخ‌شدگی و تسریع ترمیم آسیب‌های سطحی پوست."}, "21968": {"code": "21968", "brand": "MND", "title": "ماسک صورت ام ان دی حاوی پودر زغال مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21968_304x304_3f3add1e-1ad5-44ec-8462-f002ca1cbe25.webp", "role": "ماسک پیل‌آف پودر زغال (پوست چرب)", "time": "weekly", "benefit": "حاوی زغال فعال و روغن درخت چای برای سم‌زدایی، جذب چربی اضافه و کاهش جوش‌های سرسیاه."}, "21975": {"code": "21975", "brand": "MND", "title": "ماسک صورت کاهش دهنده سبوم ام ان دی حاوی خاک رس مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21975_304x304_96c09631-0197-4983-ba27-82f8b0d0eeea.webp", "role": "ماسک خاک رس کاهنده سبوم", "time": "weekly", "benefit": "کنترل ترشح چربی، جمع‌کردن منافذ باز و پیشگیری از فعالیت باکتری‌های مولد جوش در پوست چرب."}, "21976": {"code": "21976", "brand": "MND", "title": "ماسک صورت روشن کننده ام ان دی حاوی خاک رس مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21976_304x304_b352b889-05a3-4560-a188-f35dc4de015d.webp", "role": "ماسک خاک رس روشن‌کننده صورت", "time": "weekly", "benefit": "پاکسازی عمقی منافذ، کاهش تولید ملانین و ایجاد شفافیت و روشنی فوری برای انواع پوست."}, "21987": {"code": "21987", "brand": "MND", "title": "ماسک صورت حاوی عصاره آلوئه ورا ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21987_304x304_97abcd27-6d91-428c-a494-dce6078c75fc.webp", "role": "ماسک صورت آلوئه‌ورا", "time": "weekly", "benefit": "پاکسازی ملایم سلول‌های مرده و آلودگی‌های محیطی همراه با کمک به بازسازی و شادابی پوست."}, "21841": {"code": "21841", "brand": "MND", "title": "کرم اسکراب صورت ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21841_304x304_7c7ebdeb-88ed-4f97-b53a-38fb984a7339.webp", "role": "کرم اسکراب پوست چرب", "time": "weekly", "benefit": "لایه‌برداری مکانیکی کنترل‌شده برای تخلیه منافذ، کاهش جوش سرسیاه و یکدست شدن بافت پوست چرب."}, "22079": {"code": "22079", "brand": "MND", "title": "کرم اسکراب بازسازی کننده سطح پوست صورت ام ان دی مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22079_304x304_b28178e8-d933-480c-bb2b-93b5ef49ed16.webp", "role": "کرم اسکراب بازسازی‌کننده صورت", "time": "weekly", "benefit": "بهبود فرآیند نوسازی سلولی و ایجاد سطحی نرم، یکدست و شفاف برای انواع پوست."}, "22091": {"code": "22091", "brand": "MND", "title": "کرم اسکراب روشن کننده صورت ام ان دی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22091_304x304_f6274f87-6e3d-4aea-a95a-98073fdb11a6.webp", "role": "کرم اسکراب روشن‌کننده صورت", "time": "weekly", "benefit": "لایه‌برداری ملایم پوست دارای لک و کدری برای شفاف‌تر و صاف‌تر شدن سطح پوست."}, "22037": {"code": "22037", "brand": "Blackberry", "title": "سرم صورت بلک بری حاوی 10% نیاسینامید و زینک مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22037_304x304_9906a044-21b7-4b98-bfe0-ff6de6cfa7b8.webp", "role": "سرم تخصصی ۱۰٪ نیاسینامید و زینک (VIP)", "time": "both", "benefit": "فرمول علمی بلک‌بری با ۱۰٪ نیاسینامید، زینک PCA و پپتید؛ کاهش سریع سبوم، کوچک کردن منافذ باز و کنترل آکنه."}, "22038": {"code": "22038", "brand": "Blackberry", "title": "سرم صورت روشن کننده بلک بری حاوی 2% آلفا آربوتین", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22038_304x304_e57cc5a8-781a-4927-a44f-53a525f2dcfa.webp", "role": "سرم روشن‌کننده ۲٪ آلفا آربوتین (VIP)", "time": "both", "benefit": "ترکیب ۲٪ آلفا آربوتین، تتراپپتید-۳۰ و سلول بنیادی گیاهی؛ کاهش هدفمند لک‌های مقاوم و یکدست‌سازی رنگ پوست."}, "22039": {"code": "22039", "brand": "Blackberry", "title": "سرم صورت آبرسان و ترمیم کننده بلک بری حاوی2%هیالورونیک اسید و دکسپانتنول مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22039_304x304_f9c981a0-4e9c-4e12-afe7-680ff5fdaced.webp", "role": "سرم آبرسان ۲٪ هیالورونیک و B5 (VIP)", "time": "both", "benefit": "هیالورونیک اسید با وزن‌های مولکولی مختلف، دکسپانتنول و سلول بنیادی رز آلپ؛ آبرسانی عمیق و ترمیم فوری پوست خشک."}, "21424": {"code": "21424", "brand": "Blackberry", "title": "سرم صورت برای پوست‌های دارای چروک بلک بری حاوی ویتامین سی", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/21424_304x304_0856f82f-6147-4a4f-963a-f6919b324564.webp", "role": "سرم ضدچروک و روشن‌کننده ویتامین C (VIP)", "time": "morning", "benefit": "حاوی ۱۲٪ ویتامین C پایدار، پپتیدها و سلول بنیادی سیب؛ تحریک کلاژن‌سازی، افزایش درخشندگی و سپر قوی آنتی‌اکسیدانی."}, "22162": {"code": "22162", "brand": "Blackberry", "title": "سرم صورت ضد چروک بلک بری حاوی رتینول", "img": "https://cdn.nafislife.com/nafis//Product/2026/2/22162_304x304_e37e5eb4-8650-48dd-a81c-23f4423752ff.webp", "role": "سرم تخصصی ضدچروک رتینول (VIP)", "time": "night", "benefit": "حاوی رتینول، تری‌پپتید-۲۹ و سلول بنیادی گل محمدی؛ کاهش محسوس چروک‌ها، نوسازی پوست و افزایش ضخامت و کلاژن."}, "22094": {"code": "22094", "brand": "Blackberry", "title": "سرم صورت ضد چروک بلک بری حاوی ذرات طلای 24 عیار", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22094_304x304_c139a9c7-8716-4969-ac1a-61abb16407ac.webp", "role": "سرم لوکس ضدچروک طلای ۲۴ عیار (VIP)", "time": "both", "benefit": "حاوی ذرات طلای ۲۴ عیار، خاویار هیدرولیزشده و ۳ عصاره سلول بنیادی؛ جوانسازی عمیق، انرژی‌بخشی سلولی و کاهش چروک."}, "22163": {"code": "22163", "brand": "Blackberry", "title": "سرم صورت لایه بردار بلک بری", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22163_304x304_ba7e9a2c-ff04-4a2e-bb5d-0b096fadd007.webp", "role": "سرم لایه‌بردار آنزیمی AHA & BHA (VIP)", "time": "weekly", "benefit": "ترکیب AHA/BHA با آنزیم طبیعی پاپایا و انبه؛ حذف سلول‌های مرده، صاف کردن ناهمواری‌ها و تسریع نوسازی پوست."}, "22164": {"code": "22164", "brand": "Blackberry", "title": "سرم دور چشم بلک بری حاوی کافئین و استیل تتراپپتید-5", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22164_304x304_5164913f-bba8-48e6-b5c3-0834b60b80b5.webp", "role": "سرم دور چشم کافئین و پپتید (VIP)", "time": "both", "benefit": "حاوی کافئین، استیل تتراپپتید-۵ و سلول بنیادی؛ رفع خستگی، کاهش تیرگی و پف زیر چشم و نرم کردن خطوط ریز."}, "21574": {"code": "21574", "brand": "Blackberry", "title": "کرم فوق آبرسان و جوانساز بلک بری حاوی سلول بنیادی و طلای 24 عیار", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21574_304x304_8d4bc8de-0edf-4d80-99ba-4bc7dd80b57e.webp", "role": "کرم فوق‌آبرسان و جوانساز طلای ۲۴ عیار (VIP)", "time": "both", "benefit": "آبرسانی بسیار سریع و عمیق با ذرات طلای ۲۴ عیار، هیالورونیک اسید و سلول بنیادی؛ افزایش درخشندگی و لطافت."}, "22092": {"code": "22092", "brand": "Blackberry", "title": "کرم صورت برای پوست دارای چروک بلک بری حاوی عصاره سلول های بنیادی و جلبک دریایی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22092_304x304_157878d2-1389-4717-a5a1-1c6429f14df2.webp", "role": "کرم ضدچروک سلول بنیادی و جلبک دریایی (VIP)", "time": "both", "benefit": "حاوی سلول بنیادی گوجی بری و جلبک آلاریا؛ تحریک اگزوزوم‌های پوستی، کاهش افتادگی و تقویت ساختار کلاژن صورت."}, "22240": {"code": "22240", "brand": "Blackberry", "title": "کرم دور چشم بلک بری", "img": "https://cdn.nafislife.com/nafis//Product/2026/10/22240_304x304_0fbb0b28-5b10-4d13-b57a-ca08efc22644.webp", "role": "کرم دور چشم سلول بنیادی بلک‌بری (VIP)", "time": "night", "benefit": "افزایش استحکام و الاستیسیته اطراف چشم، تقویت کلاژن و الاستین و کاهش چروک‌های عمیق دور چشم."}, "21978": {"code": "21978", "brand": "MND", "title": "کره بدن ام ان دی با رایحه خنک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21978_304x304_b8e2360f-27ae-40e1-81ad-c3b3efceb879.webp", "role": "کره بدن مغذی با رایحه خنک", "time": "body", "benefit": "بافت غنی و مخملی برای رفع خشکی شدید پوست بدن و ایجاد لطافت ماندگار پس از استحمام."}, "21960": {"code": "21960", "brand": "MND", "title": "لوسیون آبرسان بدن ام ان دی با رایحه خنک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21960_304x304_38e2b335-b0de-4603-9215-dd7d6011241a.webp", "role": "لوسیون آبرسان بدن با رایحه خنک", "time": "body", "benefit": "آبرسانی سریع و سبک به لایه‌های مختلف پوست بدن و کاهش خشکی بدون ایجاد حس چربی."}, "21986": {"code": "21986", "brand": "MND", "title": "شامپو بدن ام ان دی حاوی روغن زیتون مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21986_304x304_0bf389c4-aa52-4d31-a3d8-4f3fed396d87.webp", "role": "شامپو بدن روغن زیتون (پوست خشک)", "time": "body", "benefit": "شستشوی ملایم بدن بدون سولفات و پارابن، حفظ رطوبت پوست و جلوگیری از خشکی و خارش پس از حمام."}, "21985": {"code": "21985", "brand": "MND", "title": "شامپو بدن ام ان دی حاوی روغن درخت چای مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21985_304x304_e98a08ce-4876-4912-a02e-5860bc203d04.webp", "role": "شامپو بدن درخت چای (ضدجوش بدن)", "time": "body", "benefit": "پاکسازی چربی مازاد پوست بدن، کاهش تولید سبوم و جلوگیری از ایجاد جوش در کمر، شانه و بازوها."}, "21980": {"code": "21980", "brand": "MND", "title": "خمیر اسکراب بدن ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21980_304x304_450f0f70-37a8-41ca-a7ba-e156fa8a83cb.webp", "role": "خمیر اسکراب روشن‌کننده بدن", "time": "body", "benefit": "لایه‌برداری ملایم پوست بدن با روغن آرگان برای تحریک بازسازی، نرمی و کاهش تیرگی‌ها."}, "21919": {"code": "21919", "brand": "MND", "title": "کرم روشن کننده زیر بغل و کشاله ران ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21919_304x304_cfab33a1-f4a9-4b0a-83aa-3d833eea50f1.webp", "role": "کرم روشن‌کننده زیربغل و کشاله ران", "time": "body", "benefit": "یکدست‌کننده رنگ نواحی حساس و تیره بدن همراه با کاهش بوی نامطبوع بدون ایجاد حساسیت."}, "21964": {"code": "21964", "brand": "MND", "title": "کرم روشن کننده بدن ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21964_304x304_a04c7619-24e5-4c35-a0c3-25395a7f4993.webp", "role": "کرم روشن‌کننده و ضدلک بدن", "time": "body", "benefit": "حاوی کوجیک اسید و مالیک اسید؛ لایه‌برداری ملایم برای رفع تیرگی آرنج، زانو، پشت گردن و جای جوش بدن."}, "21963": {"code": "21963", "brand": "MND", "title": "کرم ترک پاشنه و کف پا ام ان دی", "img": "https://cdn.nafislife.com/nafis//Product/2026/4/21963_304x304_a87b5f27-ce50-48f1-815a-44dd18ea4a9b.webp", "role": "کرم تخصصی ترک پاشنه و کف پا", "time": "body", "benefit": "ترمیم سریع ترک‌های پاشنه پا همراه با خاصیت ضدمیکروب و کاهش تعریق و بوی نامطبوع پا."}, "21979": {"code": "21979", "brand": "MND", "title": "کرم اسکراب پا ام ان دی", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/21979_304x304_c0e0e8e4-825d-46ab-82b1-a19a346122c6.webp", "role": "کرم اسکراب نرم‌کننده پا", "time": "body", "benefit": "کاهش ضخامت پوست سخت پاشنه و عمق ترک‌ها، آماده کردن پوست پا برای جذب کامل کرم ترک پا."}, "21585": {"code": "21585", "brand": "MND", "title": "کرم سفت کننده پوست بدن ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21585_304x304_c50efd1c-9f01-4976-bf3f-5562398bb994.webp", "role": "کرم سفت‌کننده پوست بدن", "time": "body", "benefit": "کمک به افزایش قوام، الاستیسیته و کاهش شلی و افتادگی پوست بدن."}, "22233": {"code": "22233", "brand": "MND", "title": "کرم ضد تعریق بانوان ام ان دی", "img": "https://cdn.nafislife.com/nafis//Product/2026/7/0_304x304_6401a0d2-923e-4625-8c6b-1c30ad5342f1.webp", "role": "کرم ضدتعریق ملایم بانوان", "time": "body", "benefit": "کنترل مؤثر تعریق و ایجاد حس طراوت طولانی‌مدت با فرمولاسیون ملایم و مراقبتی."}};
+    const CATALOG = {"21951": {"code": "21951", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21951_304x304_20a694e8-ab38-4ee5-b09c-16c7f3752517.webp", "role": "شوینده ملایم صورت", "time": "both", "benefit": "پاکسازی عمقی منافذ بدون ایجاد خشکی، تقویت آنتی‌اکسیدان‌های پوست و حفظ تعادل طبیعی پوست معمولی (فاقد سولفات و پارابن).", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21952": {"code": "21952", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21952_304x304_d2cbcacc-6979-4cfc-a562-01b554c141c1.webp", "role": "شوینده کنترل‌کننده چربی", "time": "both", "benefit": "پاکسازی منافذ، کنترل ترشح چربی اضافه (سبوم) و کاهش احتمال ایجاد جوش و منافذ باز در پوست چرب (فاقد سولفات).", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21953": {"code": "21953", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21953_304x304_926e5ed1-cd78-44c2-a31d-b978f8a8acdc.webp", "role": "شوینده آبرسان پوست خشک", "time": "both", "benefit": "پاکسازی ملایم آلودگی‌ها همراه با افزایش رطوبت پوست و جلوگیری از کشیدگی و تبخیر آب سطحی پوست خشک.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21954": {"code": "21954", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21954_304x304_ab4f0cd2-3bad-4286-98f7-9d9b30e69240.webp", "role": "شوینده ضدالتهاب پوست حساس", "time": "both", "benefit": "فرمولاسیون بسیار ملایم بدون سولفات و پارابن برای پاکسازی بدون سوزش، کاهش التهاب و کمک به ترمیم سد دفاعی پوست حساس.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21897": {"code": "21897", "brand": "MND", "title": "ژل شستشوی صورت ام ان دی مناسب پوست چرب با براش سیلیکونی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21897_304x304_79cf5b88-28cb-4c91-abe4-3f5ad925779c.webp", "role": "شوینده براش‌دار پاکسازی عمقی", "time": "both", "benefit": "مجهز به براش سیلیکونی نرم برای ماساژ و تخلیه عمقی منافذ باز، کنترل چربی اضافه و پیشگیری از آکنه.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21944": {"code": "21944", "brand": "MND", "title": "فوم شستشوی صورت ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21944_304x304_77698921-6603-4350-b004-756111a28a41.webp", "role": "فوم شستشوی آنتی‌باکتریال", "time": "both", "benefit": "بافت فومی بسیار سبک با خاصیت آنتی‌باکتریال برای کنترل چربی مازاد ناحیه T و کاهش درخشش پوست.", "vol": "۱۵۰ میلی‌لیتر", "volShort": "۱۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21945": {"code": "21945", "brand": "MND", "title": "فوم شستشوی صورت ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21945_304x304_64bd874a-c700-46ba-bbb6-2f8c95fb4382.webp", "role": "فوم شستشوی مرطوب‌کننده", "time": "both", "benefit": "پاکسازی ابریشمی پوست خشک همراه با خاصیت ضدالتهاب و بهبود رطوبت‌رسانی بدون احساس کشیدگی.", "vol": "۱۵۰ میلی‌لیتر", "volShort": "۱۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21946": {"code": "21946", "brand": "MND", "title": "فوم شستشوی صورت ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21946_304x304_caef31a6-dc98-45cc-a064-8c13a722fa7d.webp", "role": "فوم شستشوی التیام‌بخش", "time": "both", "benefit": "بافت فومی فوق‌العاده لطیف برای کاهش التهاب، جلوگیری از تحریک پوستی و ترمیم لایه بیرونی پوست حساس.", "vol": "۱۵۰ میلی‌لیتر", "volShort": "۱۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21947": {"code": "21947", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21947_304x304_aad5c0b3-d1df-401e-b934-6fe4e7a62bc7.webp", "role": "پاک‌کننده آرایش (میسلارواتر)", "time": "night", "benefit": "پاکسازی ملایم آرایش صورت، چشم و لب همراه با آبرسانی مؤثر و محافظت در برابر آلودگی‌های محیطی.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21948": {"code": "21948", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21948_304x304_264da9fe-9d72-4539-979c-edc81ffa5219.webp", "role": "پاک‌کننده آرایش پوست چرب", "time": "night", "benefit": "پاک کردن کامل آرایش و آلودگی‌ها از صورت، چشم و لب ضمن کمک به کاهش تولید چربی اضافه پوست.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21949": {"code": "21949", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21949_304x304_17ed6f5e-1b4d-4c19-a1e7-706317e7ce15.webp", "role": "پاک‌کننده آرایش پوست خشک", "time": "night", "benefit": "حذف کامل آرایش و آلودگی‌ها بدون ایجاد خشکی، همراه با رطوبت‌رسانی مؤثر برای صورت، چشم و لب.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21950": {"code": "21950", "brand": "MND", "title": "محلول پاک کننده آرایش (میسلارواتر) صورت، چشم، لب ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21950_304x304_65b73b4c-08a0-4679-907c-857e6f6d179a.webp", "role": "پاک‌کننده آرایش پوست حساس", "time": "night", "benefit": "پاکسازی بسیار ملایم آرایش صورت، چشم و لب بدون ایجاد قرمزی، سوزش یا تحریک پوست‌های واکنش‌پذیر.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21939": {"code": "21939", "brand": "MND", "title": "تونر صورت محافظت کننده پوست صورت ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21939_304x304_3be95a91-7578-4f3e-9a1e-e1f6cd5ebdac.webp", "role": "تونر تنظیم‌کننده pH پوست", "time": "both", "benefit": "تنظیم pH پوست پس از شستشو، محافظت در برابر آلودگی و چندبرابر کردن قدرت جذب سرم‌ها و کرم‌های بعدی.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21940": {"code": "21940", "brand": "MND", "title": "تونر صورت متعادل کننده سبوم پوست ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21940_304x304_f1edf87e-6318-4c9e-812e-663fff58b3b9.webp", "role": "تونر متعادل‌کننده سبوم", "time": "both", "benefit": "تنظیم pH، جمع‌کننده ظاهری منافذ باز و متعادل‌سازی ترشح چربی پوست برای جلوگیری از براق شدن صورت.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21941": {"code": "21941", "brand": "MND", "title": "تونر صورت آبرسان پوست ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21941_304x304_f2cae1f0-7811-4c27-a8ff-9bb2b159652c.webp", "role": "تونر آبرسان عمقی", "time": "both", "benefit": "تنظیم pH پوست خشک بلافاصله پس از شستشو و تزریق لایه اول رطوبت برای جذب بهتر آبرسان و سرم.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21942": {"code": "21942", "brand": "MND", "title": "تونر صورت تقویت کننده پوست ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21942_304x304_0813c15e-92f5-44be-a892-fb8ef6d2cd45.webp", "role": "تونر تقویت‌کننده و آرام‌بخش", "time": "both", "benefit": "تنظیم pH پوست حساس، کمک به کاهش التهابات و قرمزی و تقویت سد محافظتی پوست.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21965": {"code": "21965", "brand": "MND", "title": "کرم آبرسان ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21965_304x304_0f83d2ce-2803-415c-9070-4b154cc12f81.webp", "role": "کرم آبرسان عمقی (هیالورونیک)", "time": "both", "benefit": "تحریک تولید اسید هیالورونیک طبیعی پوست، حفظ الاستیسیته و شادابی و جلوگیری از تبخیر آب در طول روز.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21973": {"code": "21973", "brand": "MND", "title": "کرم مرطوب کننده ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21973_304x304_c85f5127-a695-41de-ad0b-f7b78c46320d.webp", "role": "کرم مرطوب‌کننده متعادل", "time": "both", "benefit": "حفظ رطوبت و لایه لیپیدی سالم پوست معمولی و مراقبت از ساختار سلولی در برابر آلودگی.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21974": {"code": "21974", "brand": "MND", "title": "کرم مرطوب کننده ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21974_304x304_f79483d6-1bff-44ac-88fd-81c27d6f60d3.webp", "role": "کرم مرطوب‌کننده مغذی پوست خشک", "time": "both", "benefit": "ترمیم لایه آب‌گریز سطح پوست، کاهش شدید تبخیر آب و رفع احساس کشیدگی و پوسته‌پوسته شدن.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21982": {"code": "21982", "brand": "MND", "title": "بالم مرطوب کننده ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21982_304x304_f3911b75-8d80-4c2d-a040-a20b245dadb6.webp", "role": "بالم مرطوب‌کننده و ترمیم‌کننده", "time": "both", "benefit": "کاهش ترکیبات التهاب‌زا، افزایش رطوبت و بازسازی لایه فوقانی پوست‌های حساس و آسیب‌پذیر.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21918": {"code": "21918", "brand": "MND", "title": "ژل-کرم آبرسان ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21918_304x304_f0ab1148-f927-4b1c-98be-d4429b9dd5d9.webp", "role": "ژل-کرم آبرسان سبک (فاقد چربی)", "time": "both", "benefit": "بافت بسیار سبک و زودجذب با روغن مانوکا و هیالورونیک اسید؛ آبرسانی کامل پوست چرب بدون سنگینی یا ایجاد جوش.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21910": {"code": "21910", "brand": "MND", "title": "سرم آبرسان ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21910_304x304_491ccffb-ce42-4c1a-9a78-583e326de6df.webp", "role": "سرم آبرسان تخصصی پوست چرب", "time": "both", "benefit": "رطوبت‌رسانی عمقی با لایه‌برداری بسیار ملایم برای جلوگیری از دهیدراته شدن و پیشگیری از جوش و آکنه.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21920": {"code": "21920", "brand": "MND", "title": "کرم نرم کننده حاوی 5% اوره ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21920_304x304_b08f17f0-2ea9-49d0-a872-d82c7beb53ff.webp", "role": "کرم نرم‌کننده قوی حاوی ۵٪ اوره", "time": "night", "benefit": "رطوبت‌رسانی عمیق و ترمیم سریع زبری و پوسته‌پوسته شدن شدید در پوست‌های خیلی خشک.", "vol": "۱۰۰ میلی‌لیتر", "volShort": "۱۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22044": {"code": "22044", "brand": "MND", "title": "روغن نرم کننده پوست ام ان دی مناسب پوست خشک و معمولی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22044_304x304_00619f0e-258a-436c-87bf-2fc251be2797.webp", "role": "روغن نرم‌کننده و آنتی‌اکسیدان پوست", "time": "night", "benefit": "حاوی روغن هسته انگور و انار (۱۰۰٪ فاقد نگهدارنده) برای بازسازی لایه محافظ، نرمی مخملی و جلوگیری از تبخیر آب.", "vol": "۱۰۰ میلی‌لیتر", "volShort": "۱۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22000": {"code": "22000", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بی رنگ ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22000_304x304_ed47710b-930e-41f9-95e4-2bff934b1ba4.webp", "role": "ضدآفتاب بی‌رنگ با حفاظت بالا", "time": "morning", "benefit": "محافظت کامل در برابر اشعه UVA/UVB، مادون قرمز و نور آبی موبایل و لپ‌تاپ با بافت مناسب پوست معمولی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22001": {"code": "22001", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ روشن ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22001_304x304_8152b18d-cae2-47be-94a0-324577885552.webp", "role": "ضدآفتاب بژ روشن (پوشش طبیعی)", "time": "morning", "benefit": "محافظت حداکثری SPF 90 در برابر آفتاب و نور آبی همراه با رنگدانه طبیعی بژ روشن برای یکدست کردن پوست معمولی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22002": {"code": "22002", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ تیره ام ان دی مناسب پوست معمولی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22002_304x304_ce27905c-cb13-439f-9f6b-7cb7bac4c0a3.webp", "role": "ضدآفتاب بژ تیره (پوشش طبیعی)", "time": "morning", "benefit": "محافظت حداکثری SPF 90 در برابر آفتاب و نور آبی همراه با پوشش یکدست و طبیعی بژ تیره برای پوست معمولی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22005": {"code": "22005", "brand": "MND", "title": "لوسیون ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بی رنگ ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22005_304x304_d95ffa82-9e25-44c1-8346-3f1ab647fcb3.webp", "role": "لوسیون ضدآفتاب بی‌رنگ پوست چرب", "time": "morning", "benefit": "بافت لوسیونی سبک و فاقد چربی با کنترل ترشح سبوم؛ محافظت کامل برابر آفتاب و نور آبی بدون برق انداختن پوست.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22006": {"code": "22006", "brand": "MND", "title": "لوسیون ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ روشن ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22006_304x304_f3a81c56-5d98-4e6d-9a02-7dc3a9e5dfd9.webp", "role": "لوسیون ضدآفتاب بژ روشن پوست چرب", "time": "morning", "benefit": "کنترل چربی و سبوم در طول روز، حفاظت کامل SPF 90 و ایجاد پوششی مات و طبیعی با رنگ بژ روشن.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22007": {"code": "22007", "brand": "MND", "title": "لوسیون ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ تیره ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2025/6/Product/22007_304x304_723a7f7a-2f24-4dea-a63c-0e6ebc8adac8.webp", "role": "لوسیون ضدآفتاب بژ تیره پوست چرب", "time": "morning", "benefit": "فرمول سبک مخصوص پوست چرب با کنترل سبوم، حفاظت کامل SPF 90 و رنگ طبیعی بژ تیره.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22010": {"code": "22010", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بی رنگ ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22010_304x304_b33fd80c-2307-4003-a179-af3e82234181.webp", "role": "ضدآفتاب بی‌رنگ آبرسان پوست خشک", "time": "morning", "benefit": "علاوه بر حفاظت کامل برابر UVA/UVB و نور آبی، رطوبت پوست خشک را حفظ کرده و مانع کشیدگی در طول روز می‌شود.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22011": {"code": "22011", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ روشن ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22011_304x304_68b56831-c77f-4b38-9fe7-c7140aca2862.webp", "role": "ضدآفتاب بژ روشن پوست خشک", "time": "morning", "benefit": "محافظت کامل SPF 90 همراه با ارتقای رطوبت پوست خشک و رنگ طبیعی بژ روشن بدون ماسیدگی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22012": {"code": "22012", "brand": "MND", "title": "کرم ضد آفتاب با فاکتور حفاظتی 90 (SPF 90) بژ تیره ام ان دی مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/22012_304x304_0180b05a-e9fd-49ec-8f2d-d7bbabadf101.webp", "role": "ضدآفتاب بژ تیره پوست خشک", "time": "morning", "benefit": "محافظت کامل SPF 90 با فرمول رطوبت‌رسان مخصوص پوست خشک و پوشش یکنواخت بژ تیره.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22013": {"code": "22013", "brand": "MND", "title": "کرم ضد آفتاب فیزیکی با فاکتور حفاظتی 20 (SPF 20) ام ان دی مناسب پوست حساس", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22013_304x304_8336cda1-7b81-4cc9-8926-fe67464497cc.webp", "role": "ضدآفتاب فیزیکی ایمن پوست حساس", "time": "morning", "benefit": "فیلتر مینرال/فیزیکی بی‌رنگ و بدون تحریک، طراحی‌شده برای کاهش حساسیت پوستی و حفاظت کامل برابر آفتاب و نور آبی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21903": {"code": "21903", "brand": "MND", "title": "کرم ضد آفتاب دور چشم با فاکتور محافظتی 15 ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21903_304x304_8a77ccf7-95ca-4b57-9c6f-a10783bd48f5.webp", "role": "ضدآفتاب تخصصی دور چشم SPF 15", "time": "morning", "benefit": "ضدآفتاب اختصاصی دور چشم با SPF 15؛ محافظت برابر آفتاب و نور آبی همراه با کاهش تیرگی زیر چشم.", "vol": "۳۰ میلی‌لیتر", "volShort": "۳۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22014": {"code": "22014", "brand": "MND", "title": "ژل ضد آکنه ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22014_304x304_a7a2756e-dab7-4b78-8cb7-fe482110d909.webp", "role": "ژل ضدآکنه تخصصی پوست چرب", "time": "night", "benefit": "حاوی AHA/BHA، روغن درخت چای و کوجیک اسید؛ رفع انسداد منافذ، کنترل باکتری آکنه و پیشگیری از ماندن جای جوش.", "vol": "۳۰ میلی‌لیتر", "volShort": "۳۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": true, "paraben": false, "fridge": false}, "inStock": true}, "22045": {"code": "22045", "brand": "MND", "title": "کرم ضد آکنه ام ان دی مناسب پوست خشک و معمولی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22045_304x304_e9e52a89-c5fd-4979-b1b9-3559e431f91b.webp", "role": "کرم ضدآکنه ملایم پوست خشک و معمولی", "time": "night", "benefit": "تنظیم فلور میکروبی پوست و کاهش التهاب و قرمزی جوش بدون خشک کردن یا پوسته‌ریزی پوست.", "vol": "۳۰ میلی‌لیتر", "volShort": "۳۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22036": {"code": "22036", "brand": "MND", "title": "کرم ضد لک ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/22036_304x304_c94b7ae5-29e7-4121-8d9a-23e92d8a9199.webp", "role": "کرم ضدلک تخصصی MND", "time": "night", "benefit": "مهار آنزیم تیروزیناز و کاهش تجمع غیریکنواخت ملانین همراه با لایه‌برداری ملایم برای کمرنگ کردن لک‌های پوستی.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22046": {"code": "22046", "brand": "MND", "title": "کرم روز روشن کننده پوست ام ان دی با فاکتور حفاظتی در برابر آفتاب 15 مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22046_304x304_79c87942-252e-4672-a6bd-7b8321426775.webp", "role": "کرم روز روشن‌کننده SPF 15", "time": "morning", "benefit": "روشن‌کننده روز بدون لایه‌بردار با SPF 15؛ کنترل ملانین و پیشگیری از بازگشت لک بدون نازک کردن پوست.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22047": {"code": "22047", "brand": "MND", "title": "کرم شب روشن کننده پوست ام ان دی مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22047_304x304_d1acc3dc-c307-44bd-8187-6e01a02536ec.webp", "role": "کرم شب روشن‌کننده پوست", "time": "night", "benefit": "روشن‌کننده شب بدون لایه‌بردار با ۴-بوتیل رزورسینول و رزوراترول؛ یکدست‌سازی رنگ پوست بدون تحریک.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21988": {"code": "21988", "brand": "MND", "title": "کرم شب سفت کننده پوست صورت ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21988_304x304_4919d6df-aea6-4e90-b491-69a2b631435a.webp", "role": "کرم شب سفت‌کننده و لیفت صورت", "time": "night", "benefit": "کرم شب سفت‌کننده با ویتامین C پایدار و رتینیل پروپیونات برای تحریک کلاژن و کاهش افتادگی.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": true, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21989": {"code": "21989", "brand": "MND", "title": "کرم روز سفت کننده پوست صورت ام ان دی با فاکتورحفاظتی در برابر آفتاب 15", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21989_304x304_6ae58f53-a7b1-4cd4-a7e5-a5b2951154f1.webp", "role": "کرم روز سفت‌کننده SPF 15", "time": "morning", "benefit": "کرم روز سفت‌کننده با SPF 15 و عصاره زعفران؛ مهار تخریب کلاژن و افزایش الاستیسیته صورت و گردن.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22154": {"code": "22154", "brand": "MND", "title": "کرم روز مغذی و تقویت کننده پوست ام ان دی با فاکتور حفاظتی 15 مناسب پوست معمولی و خشک", "img": "https://cdn.nafislife.com/nafis//Product/2026/10/22154_304x304_9b0b58cf-9f3d-4227-bb8b-cf2336194eb0.webp", "role": "کرم روز مغذی و تقویت‌کننده SPF 15", "time": "morning", "benefit": "تامین امگا ۳ و ۶ و تحریک تولید سرامیدهای طبیعی برای تغذیه عمقی پوست خشک و معمولی در طول روز.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22161": {"code": "22161", "brand": "MND", "title": "کرم شب مغذی و تقویت کننده پوست ام ان دی مناسب پوست معمولی و خشک", "img": "https://cdn.nafislife.com/nafis//Product/2026/10/22161_304x304_e28592fa-87db-4323-8168-be04f1c31213.webp", "role": "کرم شب مغذی و تقویت‌کننده پوست", "time": "night", "benefit": "تامین ویتامین‌ها و آنتی‌اکسیدان‌های ضروری در طول شب، ترمیم اپیدرم و افزایش لطافت و شادابی پوست.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21902": {"code": "21902", "brand": "MND", "title": "کرم دور چشم ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21902_304x304_3e03cb76-9044-4cda-9853-2976781db29c.webp", "role": "کرم دور چشم MND", "time": "both", "benefit": "مجهز به غلتک فلزی ماساژدهنده؛ کاهش تیرگی و خطوط زیر چشم و محافظت برابر نور آبی و آلودگی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21983": {"code": "21983", "brand": "MND", "title": "کرم کاهش دهنده قرمزی پوست ام ان دی حاوی سرامید", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21983_304x304_75608150-0f90-4325-9db2-d2940d6ced19.webp", "role": "کرم کاهش‌دهنده قرمزی حاوی سرامید", "time": "both", "benefit": "حاوی سرامید AP/NP، امگا ۳، ۶ و ۹ و عصاره گل همیشه‌بهار برای تسکین فوری قرمزی، خشکی و بازسازی سد پوستی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21990": {"code": "21990", "brand": "MND", "title": "کرم حاوی %10 میموزا ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21990_304x304_c1231aed-310f-49c9-9d09-af5d9cf7438e.webp", "role": "کرم ترمیم‌کننده حاوی ۱۰٪ میموزا", "time": "both", "benefit": "آرامش‌بخشی سریع به پوست ملتهب، کاهش سرخ‌شدگی و تسریع ترمیم آسیب‌های سطحی پوست.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21968": {"code": "21968", "brand": "MND", "title": "ماسک صورت ام ان دی حاوی پودر زغال مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21968_304x304_3f3add1e-1ad5-44ec-8462-f002ca1cbe25.webp", "role": "ماسک پیل‌آف پودر زغال (پوست چرب)", "time": "weekly", "benefit": "حاوی زغال فعال و روغن درخت چای برای سم‌زدایی، جذب چربی اضافه و کاهش جوش‌های سرسیاه.", "vol": "۱۰۰ میلی‌لیتر", "volShort": "۱۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": true, "paraben": false, "fridge": false}, "inStock": true}, "21975": {"code": "21975", "brand": "MND", "title": "ماسک صورت کاهش دهنده سبوم ام ان دی حاوی خاک رس مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21975_304x304_96c09631-0197-4983-ba27-82f8b0d0eeea.webp", "role": "ماسک خاک رس کاهنده سبوم", "time": "weekly", "benefit": "کنترل ترشح چربی، جمع‌کردن منافذ باز و پیشگیری از فعالیت باکتری‌های مولد جوش در پوست چرب.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21976": {"code": "21976", "brand": "MND", "title": "ماسک صورت روشن کننده ام ان دی حاوی خاک رس مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21976_304x304_b352b889-05a3-4560-a188-f35dc4de015d.webp", "role": "ماسک خاک رس روشن‌کننده صورت", "time": "weekly", "benefit": "پاکسازی عمقی منافذ، کاهش تولید ملانین و ایجاد شفافیت و روشنی فوری برای انواع پوست.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21987": {"code": "21987", "brand": "MND", "title": "ماسک صورت حاوی عصاره آلوئه ورا ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21987_304x304_97abcd27-6d91-428c-a494-dce6078c75fc.webp", "role": "ماسک صورت آلوئه‌ورا", "time": "weekly", "benefit": "پاکسازی ملایم سلول‌های مرده و آلودگی‌های محیطی همراه با کمک به بازسازی و شادابی پوست.", "vol": "۱۰۰ میلی‌لیتر", "volShort": "۱۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": true, "paraben": false, "fridge": false}, "inStock": true}, "21841": {"code": "21841", "brand": "MND", "title": "کرم اسکراب صورت ام ان دی مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21841_304x304_7c7ebdeb-88ed-4f97-b53a-38fb984a7339.webp", "role": "کرم اسکراب پوست چرب", "time": "weekly", "benefit": "لایه‌برداری مکانیکی کنترل‌شده برای تخلیه منافذ، کاهش جوش سرسیاه و یکدست شدن بافت پوست چرب.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": false, "paraben": true, "fridge": false}, "inStock": true}, "22079": {"code": "22079", "brand": "MND", "title": "کرم اسکراب بازسازی کننده سطح پوست صورت ام ان دی مناسب انواع پوست", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22079_304x304_b28178e8-d933-480c-bb2b-93b5ef49ed16.webp", "role": "کرم اسکراب بازسازی‌کننده صورت", "time": "weekly", "benefit": "بهبود فرآیند نوسازی سلولی و ایجاد سطحی نرم، یکدست و شفاف برای انواع پوست.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22091": {"code": "22091", "brand": "MND", "title": "کرم اسکراب روشن کننده صورت ام ان دی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22091_304x304_f6274f87-6e3d-4aea-a95a-98073fdb11a6.webp", "role": "کرم اسکراب روشن‌کننده صورت", "time": "weekly", "benefit": "لایه‌برداری ملایم پوست دارای لک و کدری برای شفاف‌تر و صاف‌تر شدن سطح پوست.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22037": {"code": "22037", "brand": "Blackberry", "title": "سرم صورت بلک بری حاوی 10% نیاسینامید و زینک مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22037_304x304_9906a044-21b7-4b98-bfe0-ff6de6cfa7b8.webp", "role": "سرم تخصصی ۱۰٪ نیاسینامید و زینک (VIP)", "time": "both", "benefit": "فرمول علمی بلک‌بری با ۱۰٪ نیاسینامید، زینک PCA و پپتید؛ کاهش سریع سبوم، کوچک کردن منافذ باز و کنترل آکنه.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22038": {"code": "22038", "brand": "Blackberry", "title": "سرم صورت روشن کننده بلک بری حاوی 2% آلفا آربوتین", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22038_304x304_e57cc5a8-781a-4927-a44f-53a525f2dcfa.webp", "role": "سرم روشن‌کننده ۲٪ آلفا آربوتین (VIP)", "time": "both", "benefit": "ترکیب ۲٪ آلفا آربوتین، تتراپپتید-۳۰ و سلول بنیادی گیاهی؛ کاهش هدفمند لک‌های مقاوم و یکدست‌سازی رنگ پوست.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22039": {"code": "22039", "brand": "Blackberry", "title": "سرم صورت آبرسان و ترمیم کننده بلک بری حاوی2%هیالورونیک اسید و دکسپانتنول مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22039_304x304_f9c981a0-4e9c-4e12-afe7-680ff5fdaced.webp", "role": "سرم آبرسان ۲٪ هیالورونیک و B5 (VIP)", "time": "both", "benefit": "هیالورونیک اسید با وزن‌های مولکولی مختلف، دکسپانتنول و سلول بنیادی رز آلپ؛ آبرسانی عمیق و ترمیم فوری پوست خشک.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21424": {"code": "21424", "brand": "Blackberry", "title": "سرم صورت برای پوست‌های دارای چروک بلک بری حاوی ویتامین سی", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/21424_304x304_0856f82f-6147-4a4f-963a-f6919b324564.webp", "role": "سرم ضدچروک و روشن‌کننده ویتامین C (VIP)", "time": "morning", "benefit": "حاوی ۱۲٪ ویتامین C پایدار، پپتیدها و سلول بنیادی سیب؛ تحریک کلاژن‌سازی، افزایش درخشندگی و سپر قوی آنتی‌اکسیدانی.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22162": {"code": "22162", "brand": "Blackberry", "title": "سرم صورت ضد چروک بلک بری حاوی رتینول", "img": "https://cdn.nafislife.com/nafis//Product/2026/2/22162_304x304_e37e5eb4-8650-48dd-a81c-23f4423752ff.webp", "role": "سرم تخصصی ضدچروک رتینول (VIP)", "time": "night", "benefit": "۰٫۲٪ رتینول پایدارشده، تری‌پپتید-۲۹ و سلول بنیادی گل محمدی برای کاهش محسوس چروک و نوسازی شبانه.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": true, "acid": false, "ethanol": true, "paraben": false, "fridge": true}, "inStock": true}, "22094": {"code": "22094", "brand": "Blackberry", "title": "سرم صورت ضد چروک بلک بری حاوی ذرات طلای 24 عیار", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22094_304x304_c139a9c7-8716-4969-ac1a-61abb16407ac.webp", "role": "سرم لوکس ضدچروک طلای ۲۴ عیار (VIP)", "time": "both", "benefit": "ذرات طلای ۲۴ عیار، خاویار و ۳ عصاره سلول بنیادی؛ جوانسازی لوکس و افزایش انرژی سلولی بدون رتینول.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22163": {"code": "22163", "brand": "Blackberry", "title": "سرم صورت لایه بردار بلک بری", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22163_304x304_ba7e9a2c-ff04-4a2e-bb5d-0b096fadd007.webp", "role": "سرم لایه‌بردار آنزیمی AHA & BHA (VIP)", "time": "weekly", "benefit": "ترکیب AHA/BHA با آنزیم طبیعی پاپایا و انبه؛ حذف سلول‌های مرده، صاف کردن ناهمواری‌ها و تسریع نوسازی پوست.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": true, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22164": {"code": "22164", "brand": "Blackberry", "title": "سرم دور چشم بلک بری حاوی کافئین و استیل تتراپپتید-5", "img": "https://cdn.nafislife.com/nafis//Product/2026/1/22164_304x304_5164913f-bba8-48e6-b5c3-0834b60b80b5.webp", "role": "سرم دور چشم کافئین و پپتید (VIP)", "time": "both", "benefit": "کافئین کپسوله و استیل تتراپپتید-۵ برای کاهش پف، تیرگی، خستگی و خطوط ریز اطراف چشم.", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21574": {"code": "21574", "brand": "Blackberry", "title": "کرم فوق آبرسان و جوانساز بلک بری حاوی سلول بنیادی و طلای 24 عیار", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21574_304x304_8d4bc8de-0edf-4d80-99ba-4bc7dd80b57e.webp", "role": "کرم فوق‌آبرسان و جوانساز طلای ۲۴ عیار (VIP)", "time": "both", "benefit": "آکوآپونتیا (سلول بنیادی کاکتوس)، هیالورونیک اسید، Q10 و طلای ۲۴ عیار؛ فوق‌آبرسان سبک و درخشان‌کننده.", "vol": "۵۰ میلی‌لیتر", "volShort": "۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22092": {"code": "22092", "brand": "Blackberry", "title": "کرم صورت برای پوست دارای چروک بلک بری حاوی عصاره سلول های بنیادی و جلبک دریایی", "img": "https://cdn.nafislife.com/nafis//2025/3/Product/22092_304x304_157878d2-1389-4717-a5a1-1c6429f14df2.webp", "role": "کرم ضدچروک سلول بنیادی و جلبک دریایی (VIP)", "time": "both", "benefit": "سلول بنیادی گوجی بری و جلبک دریایی برای تحریک اگزوزوم‌ها، رفع افتادگی و سفتی پوست (فاقد رتینول).", "vol": "۴۰ میلی‌لیتر", "volShort": "۴۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22240": {"code": "22240", "brand": "Blackberry", "title": "کرم دور چشم بلک بری", "img": "https://cdn.nafislife.com/nafis//Product/2026/10/22240_304x304_0fbb0b28-5b10-4d13-b57a-ca08efc22644.webp", "role": "کرم دور چشم سلول بنیادی بلک‌بری (VIP)", "time": "night", "benefit": "دارای سری سرامیکی خنک‌کننده؛ حاوی جلبک دریایی، سلول بنیادی و پپتید برای استحکام و کاهش خطوط دور چشم.", "vol": "۲۰ میلی‌لیتر", "volShort": "۲۰ میل", "flags": {"retinoid": true, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21978": {"code": "21978", "brand": "MND", "title": "کره بدن ام ان دی با رایحه خنک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21978_304x304_b8e2360f-27ae-40e1-81ad-c3b3efceb879.webp", "role": "کره بدن مغذی با رایحه خنک", "time": "body", "benefit": "بافت غنی و مخملی برای رفع خشکی شدید پوست بدن و ایجاد لطافت ماندگار پس از استحمام.", "vol": "۱۵۰ میلی‌لیتر", "volShort": "۱۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21960": {"code": "21960", "brand": "MND", "title": "لوسیون آبرسان بدن ام ان دی با رایحه خنک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21960_304x304_38e2b335-b0de-4603-9215-dd7d6011241a.webp", "role": "لوسیون آبرسان بدن با رایحه خنک", "time": "body", "benefit": "آبرسانی سریع و سبک به لایه‌های مختلف پوست بدن و کاهش خشکی بدون ایجاد حس چربی.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21986": {"code": "21986", "brand": "MND", "title": "شامپو بدن ام ان دی حاوی روغن زیتون مناسب پوست خشک", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21986_304x304_0bf389c4-aa52-4d31-a3d8-4f3fed396d87.webp", "role": "شامپو بدن روغن زیتون (پوست خشک)", "time": "body", "benefit": "شستشوی ملایم بدن بدون سولفات و پارابن، حفظ رطوبت پوست و جلوگیری از خشکی و خارش پس از حمام.", "vol": "۳۰۰ میلی‌لیتر", "volShort": "۳۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21985": {"code": "21985", "brand": "MND", "title": "شامپو بدن ام ان دی حاوی روغن درخت چای مناسب پوست چرب", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21985_304x304_e98a08ce-4876-4912-a02e-5860bc203d04.webp", "role": "شامپو بدن درخت چای (ضدجوش بدن)", "time": "body", "benefit": "پاکسازی چربی مازاد پوست بدن، کاهش تولید سبوم و جلوگیری از ایجاد جوش در کمر، شانه و بازوها.", "vol": "۳۰۰ میلی‌لیتر", "volShort": "۳۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21980": {"code": "21980", "brand": "MND", "title": "خمیر اسکراب بدن ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21980_304x304_450f0f70-37a8-41ca-a7ba-e156fa8a83cb.webp", "role": "خمیر اسکراب روشن‌کننده بدن", "time": "body", "benefit": "ذرات اسکراب طبیعی حل‌شونده در آب (غیرپلاستیکی) با روغن آرگان برای نرمی و روشن‌سازی پوست بدن.", "vol": "۱۵۰ میلی‌لیتر", "volShort": "۱۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21919": {"code": "21919", "brand": "MND", "title": "کرم روشن کننده زیر بغل و کشاله ران ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21919_304x304_cfab33a1-f4a9-4b0a-83aa-3d833eea50f1.webp", "role": "کرم روشن‌کننده زیربغل و کشاله ران", "time": "body", "benefit": "یکدست‌کننده رنگ نواحی حساس و تیره بدن همراه با کاهش بوی نامطبوع بدون ایجاد حساسیت.", "vol": "۱۰۰ میلی‌لیتر", "volShort": "۱۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21964": {"code": "21964", "brand": "MND", "title": "کرم روشن کننده بدن ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21964_304x304_a04c7619-24e5-4c35-a0c3-25395a7f4993.webp", "role": "کرم روشن‌کننده و ضدلک بدن", "time": "body", "benefit": "حاوی کوجیک اسید و مالیک اسید؛ لایه‌برداری ملایم برای رفع تیرگی آرنج، زانو، پشت گردن و جای جوش بدن.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21963": {"code": "21963", "brand": "MND", "title": "کرم ترک پاشنه و کف پا ام ان دی", "img": "https://cdn.nafislife.com/nafis//Product/2026/4/21963_304x304_a87b5f27-ce50-48f1-815a-44dd18ea4a9b.webp", "role": "کرم تخصصی ترک پاشنه و کف پا", "time": "body", "benefit": "اوره، موم جوجوبا و روغن درخت چای؛ ترمیم ترک پاشنه همراه با کاهش تعریق و بوی نامطبوع پا.", "vol": "۱۰۰ میلی‌لیتر", "volShort": "۱۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21979": {"code": "21979", "brand": "MND", "title": "کرم اسکراب پا ام ان دی", "img": "https://cdn.nafislife.com/nafis//2025/7/Product/21979_304x304_c0e0e8e4-825d-46ab-82b1-a19a346122c6.webp", "role": "کرم اسکراب نرم‌کننده پا", "time": "body", "benefit": "کاهش ضخامت پوست سخت پاشنه و عمق ترک‌ها، آماده کردن پوست پا برای جذب کامل کرم ترک پا.", "vol": "۱۵۰ میلی‌لیتر", "volShort": "۱۵۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "21585": {"code": "21585", "brand": "MND", "title": "کرم سفت کننده پوست بدن ام ان دی", "img": "https://cdn.nafislife.com/nafis//2024/11/Product/21585_304x304_c50efd1c-9f01-4976-bf3f-5562398bb994.webp", "role": "کرم سفت‌کننده پوست بدن", "time": "body", "benefit": "کمک به افزایش قوام، الاستیسیته و کاهش شلی و افتادگی پوست بدن.", "vol": "۲۰۰ میلی‌لیتر", "volShort": "۲۰۰ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}, "22233": {"code": "22233", "brand": "MND", "title": "کرم ضد تعریق بانوان ام ان دی", "img": "https://cdn.nafislife.com/nafis//Product/2026/7/0_304x304_6401a0d2-923e-4625-8c6b-1c30ad5342f1.webp", "role": "کرم ضدتعریق ملایم بانوان", "time": "body", "benefit": "کنترل مؤثر تعریق و ایجاد حس طراوت طولانی‌مدت با فرمولاسیون ملایم و مراقبتی.", "vol": "۷۵ میلی‌لیتر", "volShort": "۷۵ میل", "flags": {"retinoid": false, "acid": false, "ethanol": false, "paraben": false, "fridge": false}, "inStock": true}};
 
+    // =========================================================================
+    //  BOUTIQUE WEB AUDIO SOUND ENGINE (100% Offline, Smooth Spa-Tech Tones)
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null;
+      let enabled = true;
+      try {
+        const saved = localStorage.getItem('skin_quiz_sound_v1');
+        if (saved === 'off') enabled = false;
+      } catch (e) {}
+
+      function getCtx() {
+        if (!enabled) return null;
+        try {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function vibrate(ms) {
+        try {
+          if (enabled && navigator.vibrate) navigator.vibrate(ms);
+        } catch (e) {}
+      }
+
+      function playTone(freqStart, freqEnd, duration, type = 'sine', gainPeak = 0.09, delay = 0) {
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        const filter = c.createBiquadFilter();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, t0);
+        if (freqEnd && freqEnd !== freqStart) {
+          osc.frequency.exponentialRampToValueAtTime(freqEnd, t0 + duration);
+        }
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2600, t0);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(gainPeak, t0 + Math.min(0.014, duration * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(c.destination);
+
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.02);
+      }
+
+      return {
+        isEnabled() { return enabled; },
+        setEnabled(v) {
+          enabled = !!v;
+          try { localStorage.setItem('skin_quiz_sound_v1', enabled ? 'on' : 'off'); } catch (e) {}
+          if (enabled) this.select(1);
+        },
+        start() {
+          vibrate(14);
+          // Silky spa-welcome chord (C5 -> E5 -> G5 -> C6)
+          playTone(523.25, 523.25, 0.22, 'sine', 0.075, 0.00);
+          playTone(659.25, 659.25, 0.24, 'sine', 0.070, 0.06);
+          playTone(783.99, 783.99, 0.28, 'triangle', 0.055, 0.12);
+          playTone(1046.5, 1046.5, 0.34, 'sine', 0.055, 0.18);
+        },
+        select(stepOffset = 0) {
+          vibrate(10);
+          // Crisp, pleasant bubble-marimba pop
+          const base = 540 + Math.min(stepOffset, 5) * 48;
+          playTone(base, base * 1.24, 0.075, 'sine', 0.095, 0);
+          playTone(base * 1.5, base * 1.52, 0.09, 'triangle', 0.038, 0.025);
+        },
+        deselect() {
+          vibrate(6);
+          playTone(480, 360, 0.075, 'sine', 0.065, 0);
+        },
+        next() {
+          vibrate(10);
+          playTone(587.33, 783.99, 0.11, 'sine', 0.075, 0);
+          playTone(880.0, 987.77, 0.12, 'sine', 0.05, 0.055);
+        },
+        back() {
+          vibrate(6);
+          playTone(440, 349.23, 0.085, 'sine', 0.06, 0);
+        },
+        limit() {
+          vibrate([15, 35, 15]);
+          playTone(320, 280, 0.08, 'triangle', 0.07, 0);
+          playTone(280, 250, 0.09, 'triangle', 0.06, 0.09);
+        },
+        tab() {
+          vibrate(6);
+          playTone(620, 710, 0.055, 'sine', 0.055, 0);
+        },
+        analyzeTick(idx = 0) {
+          const notes = [587.33, 739.99, 880.0];
+          const f = notes[idx % notes.length];
+          playTone(f, f * 1.03, 0.18, 'sine', 0.065, 0);
+          playTone(f * 2, f * 2, 0.14, 'sine', 0.025, 0.03);
+        },
+        reveal() {
+          vibrate([12, 30, 18]);
+          // Magical luxury harp-bell reveal arpeggio
+          const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+          notes.forEach((n, i) => {
+            playTone(n, n, 0.36, i % 2 === 0 ? 'sine' : 'triangle', 0.068 - i * 0.005, i * 0.065);
+          });
+        },
+        cta() {
+          vibrate(14);
+          playTone(783.99, 783.99, 0.14, 'sine', 0.075, 0);
+          playTone(1046.5, 1046.5, 0.24, 'sine', 0.08, 0.075);
+        }
+      };
+    })();
+
+    function updateSoundBtnUI() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (!btn) return;
+      const on = SFX.isEnabled();
+      btn.textContent = on ? '🔊' : '🔇';
+      btn.classList.toggle('muted', !on);
+      btn.title = on ? 'صدا روشن است (برای قطع لمس کنید)' : 'صدا خاموش است (برای روشن کردن لمس کنید)';
+    }
+
+    function toggleSound() {
+      SFX.setEnabled(!SFX.isEnabled());
+      updateSoundBtnUI();
+      showToast(SFX.isEnabled() ? 'افکت صوتی روشن شد 🔊' : 'افکت صوتی خاموش شد 🔇');
+    }
+
+    function launchSparkles() {
+      const layer = document.getElementById('sparkleLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const colors = ['#1B6B58', '#309B80', '#C29645', '#6A2C5D', '#F2C97D', '#5CC4A9'];
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        dot.style.left = (8 + Math.random() * 84) + '%';
+        dot.style.background = colors[i % colors.length];
+        dot.style.animationDelay = (Math.random() * 0.35) + 's';
+        dot.style.setProperty('--dur', (1.05 + Math.random() * 0.7) + 's');
+        dot.style.setProperty('--dx', ((Math.random() - 0.5) * 110) + 'px');
+        if (i % 3 === 0) dot.style.borderRadius = '50%';
+        layer.appendChild(dot);
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 2100);
+    }
+
+    // =========================================================================
+    //  LABELS & ULTRA-FRIENDLY QUESTIONS
+    // =========================================================================
     const SKIN_LABELS = {
       dry: 'پوست خشک و کم‌آب',
       oily: 'پوست چرب و مستعد جوش',
       combination: 'پوست مختلط',
       normal: 'پوست معمولی (نرمال)',
       sensitive: 'پوست حساس و واکنش‌پذیر'
+    };
+
+    const AGE_LABELS = {
+      under25: 'زیر ۲۵ سال',
+      '25to35': '۲۵ تا ۳۵ سال',
+      '35to45': '۳۵ تا ۴۵ سال',
+      over45: 'بالای ۴۵ سال'
+    };
+
+    const SAFETY_LABELS = {
+      safe: 'بدون حساسیت یا محدودیت خاص',
+      allergy: 'سابقه حساسیت یا آلرژی پوستی',
+      pregnant: 'باردار یا شیرده',
+      doctor: 'تحت نظر پزشک پوست'
     };
 
     const BUDGET_LABELS = {
@@ -1143,103 +1825,103 @@
     const QUESTIONS = [
       {
         id: 'skinType',
-        tag: 'گام ۱ • تشخیص تیپ پوستی',
-        title: 'پوست صورتتان بعد از شستشو و در طول روز بیشتر چه حالتی دارد؟',
-        hint: 'نزدیک‌ترین گزینه به حس واقعی پوستتان را انتخاب کنید',
+        tag: 'سوال ۱ از ۷ • شناخت پوستت',
+        title: 'پوست صورتت معمولاً چه حسی داره؟',
+        hint: 'گزینه‌ای که بیشتر شبیه پوست خودته رو لمس کن',
         type: 'single',
+        layout: 'list',
         options: [
-          { value: 'dry', icon: '🏜️', label: 'خشک و کشیده', desc: 'احساس کشیدگی بعد شستشو، نیاز مداوم به مرطوب‌کننده یا پوسته‌پوسته شدن' },
-          { value: 'oily', icon: '💧', label: 'چرب و براق', desc: 'برق زدن صورت به‌خصوص پیشانی و بینی، منافذ باز یا مستعد جوش و سرسیاه' },
-          { value: 'combination', icon: '⚖️', label: 'مختلط', desc: 'گونه‌ها خشک یا معمولی است اما پیشانی، اطراف بینی و چانه چرب می‌شود' },
-          { value: 'normal', icon: '🌿', label: 'معمولی (نرمال)', desc: 'متعادل است؛ نه خیلی خشک و کشیده و نه بیش از حد چرب و براق' },
-          { value: 'sensitive', icon: '🌸', label: 'حساس و واکنش‌پذیر', desc: 'سریع قرمز می‌شود یا با تغییر هوا و برخی محصولات دچار سوزش و خارش می‌شود' }
+          { value: 'dry', icon: '🏜️', label: 'خشک و کشیده', desc: 'بعد شستشو می‌کشه یا گاهی پوسته می‌ده' },
+          { value: 'oily', icon: '💧', label: 'چرب و براق', desc: 'زود برق می‌افته، منافذ باز یا جوش داره' },
+          { value: 'combination', icon: '⚖️', label: 'مختلط', desc: 'پیشانی و بینی چربه، گونه‌ها خشک یا معمولی' },
+          { value: 'normal', icon: '🌿', label: 'معمولی (نرمال)', desc: 'متعادله؛ نه خشک می‌شه، نه خیلی چرب' },
+          { value: 'sensitive', icon: '🌸', label: 'حساس و قرمز', desc: 'زود قرمز می‌شه، می‌سوزه یا واکنش نشون می‌ده' }
         ]
       },
       {
         id: 'concerns',
-        tag: 'گام ۲ • اولویت‌های پوستی شما',
-        title: 'مهم‌ترین هدفتان برای پوست صورتتان چیست؟',
-        hint: 'می‌توانید ۱ تا ۳ مورد از مهم‌ترین دغدغه‌هایتان را انتخاب کنید',
+        tag: 'سوال ۲ از ۷ • هدف اصلی تو',
+        title: 'دوست داری پوستت چطوری تغییر کنه؟',
+        hint: '۱ تا ۳ مورد از مهم‌ترین خواسته‌هات رو انتخاب کن',
         type: 'multi',
+        layout: 'grid',
         min: 1,
         max: 3,
         options: [
-          { value: 'hydration', icon: '💦', label: 'آبرسانی عمیق و رفع خشکی', desc: 'شادابی، نرمی و رفع حس کشیدگی و دهیدراته بودن' },
-          { value: 'acne', icon: '✨', label: 'رفع جوش، آکنه و منافذ باز', desc: 'کنترل چربی اضافه، جلوگیری از جوش و صاف‌تر شدن بافت پوست' },
-          { value: 'spots', icon: '☀️', label: 'رفع لک، تیرگی و روشن‌تر شدن پوست', desc: 'کمرنگ کردن لک‌های آفتاب، جای جوش و یکدست کردن رنگ چهره' },
-          { value: 'wrinkles', icon: '⏳', label: 'جوانسازی، رفع چروک و افتادگی', desc: 'افزایش کلاژن‌سازی، سفتی پوست و کاهش خطوط صورت' },
-          { value: 'eye', icon: '👁️', label: 'رفع تیرگی، پف و چروک دور چشم', desc: 'مراقبت اختصاصی از پوست نازک و خسته اطراف چشم' },
-          { value: 'redness', icon: '🫧', label: 'کاهش قرمزی، التهاب و حساسیت', desc: 'آرامش‌بخشی و ترمیم سد دفاعی پوست‌های تحریک‌شده' },
-          { value: 'glow', icon: '🌟', label: 'پاکسازی عمقی، تغذیه و شفافیت روزانه', desc: 'حذف کدری، رفع جوش سرسیاه و درخشش طبیعی پوست' }
+          { value: 'hydration', icon: '💦', label: 'آبرسانی و نرمی', desc: 'رفع خشکی و کشیدگی' },
+          { value: 'acne', icon: '✨', label: 'رفع جوش و منافذ', desc: 'کنترل چربی و صاف شدن پوست' },
+          { value: 'spots', icon: '☀️', label: 'رفع لک و روشنی', desc: 'محو لک و جای جوش' },
+          { value: 'wrinkles', icon: '⏳', label: 'ضدچروک و سفتی', desc: 'کاهش خطوط و جوانسازی' },
+          { value: 'eye', icon: '👁️', label: 'زیبایی دور چشم', desc: 'رفع تیرگی، پف و چروک' },
+          { value: 'redness', icon: '🫧', label: 'آرامش و ضدقرمزی', desc: 'کم کردن التهاب و حساسیت' },
+          { value: 'glow', icon: '🌟', label: 'شفافیت و پاکسازی', desc: 'رفع کدری و جوش سرسیاه', full: true }
         ]
       },
       {
         id: 'age',
-        tag: 'گام ۳ • نیاز پوستی متناسب با سن',
-        title: 'در کدام رده سنی هستید؟',
-        hint: 'ترکیبات ضدچروک و تغذیه‌ای دقیقاً بر اساس سن شما تنظیم می‌شوند',
+        tag: 'سوال ۳ از ۷ • رده سنی',
+        title: 'توی کدوم رده سنی هستی؟',
+        hint: 'تا ترکیبات دقیقاً به اندازه نیاز پوستت تنظیم بشه',
         type: 'single',
+        layout: 'grid',
         options: [
-          { value: 'under25', icon: '🌱', label: 'زیر ۲۵ سال', desc: 'تمرکز بر پاکسازی اصولی، آبرسانی و محافظت روزانه' },
-          { value: '25to35', icon: '🌿', label: '۲۵ تا ۳۵ سال', desc: 'پیشگیری هوشمند از خطوط ریز، آبرسانی عمیق و شفافیت' },
-          { value: '35to45', icon: '✨', label: '۳۵ تا ۴۵ سال', desc: 'تقویت کلاژن‌سازی، سفت‌کنندگی و کنترل چروک و لک' },
-          { value: 'over45', icon: '👑', label: 'بالای ۴۵ سال', desc: 'بازسازی عمقی، تغذیه قوی و جوانسازی تخصصی پوست' }
+          { value: 'under25', icon: '🌱', label: 'زیر ۲۵ سال', desc: 'پاکسازی و محافظت پایه' },
+          { value: '25to35', icon: '🌿', label: '۲۵ تا ۳۵ سال', desc: 'شفافیت و پیشگیری هوشمند' },
+          { value: '35to45', icon: '✨', label: '۳۵ تا ۴۵ سال', desc: 'کلاژن‌سازی و سفتی پوست' },
+          { value: 'over45', icon: '👑', label: 'بالای ۴۵ سال', desc: 'جوانسازی و تغذیه عمقی' }
         ]
       },
       {
         id: 'sunscreenPref',
-        tag: 'گام ۴ • عادت آرایش و ضدآفتاب',
-        title: 'آرایش روزانه و سلیقه ضدآفتاب شما چطور است؟',
-        hint: 'برای انتخاب دقیق‌ترین پاک‌کننده آرایش و رنگ ضدآفتاب',
-        type: 'single',
-        options: [
-          { value: 'makeup_colorless', icon: '💄', label: 'آرایش دارم + ضدآفتاب بی‌رنگ می‌خواهم', desc: 'بدون تغییر رنگ روی پوست و مناسب زیر آرایش' },
-          { value: 'makeup_light', icon: '🎨', label: 'آرایش دارم + ضدآفتاب بژ روشن', desc: 'کاور سبک و طبیعی بژ روشن برای پوست‌های روشن تا گندمی' },
-          { value: 'makeup_dark', icon: '🤎', label: 'آرایش دارم + ضدآفتاب بژ تیره', desc: 'کاور طبیعی و یکدست بژ تیره برای پوست‌های گندمی تا سبزه' },
-          { value: 'nomakeup_colorless', icon: '🌤️', label: 'معمولاً آرایش ندارم + ضدآفتاب بی‌رنگ', desc: 'محافظت کامل و سبک بدون هیچ‌گونه رد رنگی روی پوست' },
-          { value: 'nomakeup_light', icon: '✨', label: 'آرایش ندارم + ضدآفتاب بژ روشن طبیعی', desc: 'هم ضدآفتاب کامل و هم یکدست‌کننده طبیعی رنگ صورت' }
-        ]
+        tag: 'سوال ۴ از ۷ • آرایش و ضدآفتاب',
+        title: 'آرایش روزانه و رنگ ضدآفتابت چطور باشه؟',
+        hint: 'این دو مورد کوتاه رو لمس کن تا دقیق‌ترین گزینه برات چیده بشه',
+        type: 'sunscreenDual'
       },
       {
         id: 'safety',
-        tag: 'گام ۵ • شاخص ایمنی پوست',
-        title: 'آیا در ۶ ماه اخیر تحت نظر پزشک پوست بوده‌اید یا سابقه حساسیت دارید؟',
-        hint: 'در صورت نیاز، سیستم به‌طور خودکار ترکیبات حساسیت‌زا را حذف می‌کند',
+        tag: 'سوال ۵ از ۷ • ایمنی پوستت',
+        title: 'شرایط خاصی داری که باید رعایت کنیم؟',
+        hint: 'خیالت راحت! در شرایط خاص، ترکیبات قوی خودکار حذف می‌شن',
         type: 'single',
+        layout: 'list',
         options: [
-          { value: 'safe', icon: '✅', label: 'خیر، سابقه حساسیت یا درمان اخیر ندارم', desc: 'امکان استفاده کامل از ترکیبات مؤثر و تخصصی' },
-          { value: 'allergy', icon: '🛡️', label: 'بله، پوستم سابقه حساسیت یا آلرژی دارد', desc: 'انتخاب فرمول‌های بسیار ملایم، ضدقرمزی و ضدآفتاب فیزیکی' },
-          { value: 'doctor', icon: '🩺', label: 'بله، تحت نظر پزشک هستم (یا باردار/شیرده)', desc: 'حذف رتینول و اسیدهای قوی و اولویت با روتین ایمن و ملایم' }
+          { value: 'safe', icon: '✅', label: 'نه، مشکلی ندارم', desc: 'پوستم حساسیت یا محدودیت خاصی نداره' },
+          { value: 'allergy', icon: '🛡️', label: 'پوستم حساسیت داره', desc: 'فقط محصولات خیلی ملایم و بدون تحریک' },
+          { value: 'pregnant', icon: '🤰', label: 'باردار یا شیرده هستم', desc: 'حذف کامل رتینول و اسیدها برای ایمنی ۱۰۰٪' },
+          { value: 'doctor', icon: '🩺', label: 'تحت نظر پزشک پوستم', desc: 'روتین پایه ملایم و بدون تداخل دارویی' }
         ]
       },
       {
         id: 'budget',
-        tag: 'گام ۶ • سطح روتین و بودجه',
-        title: 'کدام سطح از روتین مراقبتی را ترجیح می‌دهید؟',
-        hint: 'محصولات MND پایه اقتصادی و Blackberry سرم‌ها و کرم‌های تخصصی سلول بنیادی هستند',
+        tag: 'سوال ۶ از ۷ • بودجه و سطح روتین',
+        title: 'کدوم سطح روتین برات بهتره؟',
+        hint: 'همه محصولات اصل هستن؛ هر کدوم با بودجه‌ات راحت‌تره رو انتخاب کن',
         type: 'single',
+        layout: 'list',
         options: [
-          { value: 'economic', icon: '💚', label: 'روتین اقتصادی و کامل (برند MND)', desc: 'اثربخشی عالی برای مراقبت روزانه و درمانی با بودجه بسیار به‌صرفه' },
-          { value: 'hybrid', icon: '✨', label: 'روتین ترکیبی هوشمند (MND + Blackberry)', badge: 'پیشنهاد محبوب', desc: 'پایه روتین از MND + سرم درمانی تخصصی بلک‌بری برای نتیجه‌گیری سریع‌تر' },
-          { value: 'vip', icon: '👑', label: 'روتین تخصصی و لوکس VIP (اولویت Blackberry)', desc: 'بیشترین تمرکز روی سرم‌ها و کرم‌های سلول بنیادی و طلای ۲۴ عیار بلک‌بری' }
+          { value: 'economic', icon: '💚', label: 'اقتصادی و کامل (MND)', badge: 'به‌صرفه', badgeCls: 'tier-pill eco', desc: 'کیفیت عالی و قیمت مناسب برای مراقبت روزانه' },
+          { value: 'hybrid', icon: '✨', label: 'ترکیبی هوشمند (MND + بلک‌بری)', badge: 'محبوب‌ترین ⭐', badgeCls: 'popular-pill', desc: 'بهترین تعادل قیمت + سرم تخصصی برای نتیجه سریع‌تر' },
+          { value: 'vip', icon: '👑', label: 'تخصصی VIP (بلک‌بری)', badge: 'لوکس', badgeCls: 'tier-pill vip', desc: 'حداکثر اثرگذاری با سلول بنیادی و طلای ۲۴ عیار' }
         ]
       },
       {
         id: 'bodyConcerns',
-        tag: 'گام ۷ • سوال اختیاری (مراقبت بدن و پا)',
-        title: 'آیا برای پوست بدن یا پا هم دغدغه‌ای دارید؟',
-        hint: 'اگر فقط محصولات صورت می‌خواهید، کافیست دکمه «رد کردن» را بزنید',
+        tag: 'سوال ۷ از ۷ • بخش اختیاری بدن و پا',
+        title: 'برای پوست بدن یا پا هم چیزی می‌خوای؟',
+        hint: 'اگر فقط محصولات صورت می‌خوای، راحت دکمه «رد کردن» رو بزن',
         type: 'multi',
+        layout: 'grid',
         optional: true,
         min: 0,
         max: 4,
         options: [
-          { value: 'body_dry', icon: '🧴', label: 'خشکی پوست بدن', desc: 'نیاز به رطوبت‌رسانی، نرمی و رفع کشیدگی بدن بعد حمام' },
-          { value: 'body_dark', icon: '✨', label: 'تیرگی زیر بغل، کشاله ران یا لک بدن', desc: 'روشن‌سازی نواحی تیره، آرنج، زانو و یکدست شدن رنگ پوست' },
-          { value: 'foot_crack', icon: '🦶', label: 'خشکی و ترک پاشنه و کف پا', desc: 'ترمیم ترک‌های پا و نرم کردن پوست ضخیم پاشنه' },
-          { value: 'body_acne', icon: '🌿', label: 'چربی یا جوش پوست بدن (کمر و بازوها)', desc: 'پاکسازی چربی اضافه و پیشگیری از جوش بدن' },
-          { value: 'body_firm', icon: '💫', label: 'افتادگی پوست بدن', desc: 'کمک به افزایش سفتی و الاستیسیته پوست بدن' },
-          { value: 'sweat', icon: '🌸', label: 'نیاز به کرم ضدتعریق ملایم بانوان', desc: 'کنترل تعریق با فرمول مراقبتی و ضدتیرگی' }
+          { value: 'body_dry', icon: '🧴', label: 'خشکی بدن', desc: 'نرمی و رفع کشیدگی' },
+          { value: 'body_dark', icon: '✨', label: 'تیرگی بدن', desc: 'زیربغل، کشاله، آرنج و زانو' },
+          { value: 'foot_crack', icon: '🦶', label: 'ترک پاشنه پا', desc: 'ترمیم و نرمی کف پا' },
+          { value: 'body_acne', icon: '🌿', label: 'جوش بدن', desc: 'کمر، شانه و بازوها' },
+          { value: 'body_firm', icon: '💫', label: 'افتادگی بدن', desc: 'سفت‌کنندگی پوست بدن' },
+          { value: 'sweat', icon: '🌸', label: 'ضدتعریق ملایم', desc: 'کنترل عرق و بوی بد' }
         ]
       }
     ];
@@ -1249,7 +1931,9 @@
       skinType: null,
       concerns: [],
       age: null,
-      sunscreenPref: null,
+      makeupHabit: null,   // 'makeup' | 'nomakeup'
+      sunTint: null,       // 'colorless' | 'light' | 'dark'
+      sunscreenPref: null, // combined e.g. 'makeup_light'
       safety: null,
       budget: null,
       bodyConcerns: []
@@ -1258,6 +1942,7 @@
     let recommendedSections = [];
     let selectedCodes = new Set();
     let activeRoutineTab = 'morning';
+    let autoAdvanceTimer = null;
 
     function toPersianNum(n) {
       return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -1274,127 +1959,262 @@
     }
 
     function startQuiz() {
+      SFX.start();
       currentStep = 0;
       showScreen('screen-quiz');
       renderQuestion();
     }
 
-    function renderQuestion() {
+    function renderQuestion(animate = true) {
       const q = QUESTIONS[currentStep];
       const total = QUESTIONS.length;
-      document.getElementById('stepBadge').textContent = `مرحله ${toPersianNum(currentStep + 1)} از ${toPersianNum(total)}`;
+      document.getElementById('stepBadge').textContent = `سوال ${toPersianNum(currentStep + 1)} از ${toPersianNum(total)}`;
       document.getElementById('progressFill').style.width = `${((currentStep + 1) / total) * 100}%`;
 
-      const currentVal = answers[q.id];
-      const isMulti = q.type === 'multi';
-
-      let optionsHtml = q.options.map(opt => {
-        const selected = isMulti
-          ? (Array.isArray(currentVal) && currentVal.includes(opt.value))
-          : currentVal === opt.value;
-        const badgeHtml = opt.badge ? `<span class="popular-pill">${opt.badge}</span>` : '';
-        return `
-          <button type="button" class="option-btn ${isMulti ? 'multi' : ''} ${selected ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.value}')">
-            <span class="opt-icon">${opt.icon}</span>
-            <span class="opt-body">
-              <span class="opt-label">${opt.label} ${badgeHtml}</span>
-              <span class="opt-desc">${opt.desc}</span>
-            </span>
-            <span class="opt-check">✓</span>
-          </button>
-        `;
-      }).join('');
-
+      let bodyHtml = '';
       let footerHtml = '';
-      if (q.optional) {
-        const count = answers.bodyConcerns.length;
+
+      if (q.type === 'sunscreenDual') {
+        const m = answers.makeupHabit;
+        const t = answers.sunTint;
+        bodyHtml = `
+          <div class="dual-picker">
+            <div class="sub-q-block">
+              <div class="sub-q-label"><span class="sub-num">۱</span> معمولاً آرایش روزانه داری؟</div>
+              <div class="binary-grid">
+                <button type="button" class="binary-btn ${m === 'makeup' ? 'selected' : ''}" onclick="selectDual('makeupHabit','makeup')">
+                  <span class="binary-emoji">💄</span>
+                  <span class="binary-title">بله، آرایش دارم</span>
+                  <span class="binary-sub">مناسب زیر آرایش + پاک‌کننده</span>
+                </button>
+                <button type="button" class="binary-btn ${m === 'nomakeup' ? 'selected' : ''}" onclick="selectDual('makeupHabit','nomakeup')">
+                  <span class="binary-emoji">🌿</span>
+                  <span class="binary-title">نه، معمولاً ندارم</span>
+                  <span class="binary-sub">سبک و طبیعی روزانه</span>
+                </button>
+              </div>
+            </div>
+            <div class="sub-q-block">
+              <div class="sub-q-label"><span class="sub-num">۲</span> رنگ ضدآفتابت چطور باشه؟</div>
+              <div class="swatch-grid">
+                <button type="button" class="swatch-btn ${t === 'colorless' ? 'selected' : ''}" onclick="selectDual('sunTint','colorless')">
+                  <span class="swatch-circle colorless">✓</span>
+                  <span class="swatch-title">بی‌رنگ</span>
+                  <span class="swatch-sub">کاملاً نامرئی روی پوست</span>
+                </button>
+                <button type="button" class="swatch-btn ${t === 'light' ? 'selected' : ''}" onclick="selectDual('sunTint','light')">
+                  <span class="swatch-circle light">✓</span>
+                  <span class="swatch-title">بژ روشن</span>
+                  <span class="swatch-sub">پوست روشن تا گندمی</span>
+                </button>
+                <button type="button" class="swatch-btn ${t === 'dark' ? 'selected' : ''}" onclick="selectDual('sunTint','dark')">
+                  <span class="swatch-circle dark">✓</span>
+                  <span class="swatch-title">بژ تیره</span>
+                  <span class="swatch-sub">پوست گندمی تا سبزه</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        const ready = Boolean(m && t);
         footerHtml = `
           <div class="nav-row">
             <button type="button" class="btn-secondary" onclick="prevStep()">→ قبلی</button>
-            <button type="button" class="btn-primary" onclick="finishQuiz()">
-              <span>${count > 0 ? `مشاهده تحلیل و روتین من (${toPersianNum(count)} مورد بدن)` : 'رد کردن و مشاهده نتیجه'}</span>
-              <span>✨</span>
-            </button>
-          </div>
-        `;
-      } else if (isMulti) {
-        const canContinue = answers[q.id].length >= (q.min || 1);
-        footerHtml = `
-          <div class="nav-row">
-            ${currentStep > 0 ? '<button type="button" class="btn-secondary" onclick="prevStep()">→ قبلی</button>' : ''}
-            <button type="button" class="btn-primary" ${canContinue ? '' : 'disabled'} onclick="nextStep()">
-              <span>ادامه (${toPersianNum(answers[q.id].length)} انتخاب)</span>
+            <button type="button" class="btn-primary" ${ready ? '' : 'disabled'} onclick="nextStep()">
+              <span>${ready ? 'ادامه به سوال بعدی' : 'هر ۲ مورد بالا را انتخاب کن'}</span>
               <span>←</span>
             </button>
           </div>
         `;
       } else {
-        footerHtml = currentStep > 0 ? `
-          <div class="nav-row">
-            <button type="button" class="btn-secondary" onclick="prevStep()" style="width:100%;">→ بازگشت به سوال قبلی</button>
-          </div>
-        ` : '';
+        const currentVal = answers[q.id];
+        const isMulti = q.type === 'multi';
+        const isGrid = q.layout === 'grid';
+
+        if (isMulti && !q.optional) {
+          bodyHtml += `<div class="counter-hint">✨ ${toPersianNum(currentVal.length)} از ${toPersianNum(q.max)} مورد انتخاب شده</div>`;
+        }
+
+        if (isGrid) {
+          const tilesHtml = q.options.map(opt => {
+            const selected = isMulti
+              ? (Array.isArray(currentVal) && currentVal.includes(opt.value))
+              : currentVal === opt.value;
+            const spanCls = opt.full ? 'span-full' : '';
+            const singleCls = isMulti ? '' : 'single-tile';
+            if (opt.full) {
+              return `
+                <button type="button" class="tile-btn ${spanCls} ${singleCls} ${selected ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.value}')">
+                  <span class="tile-icon">${opt.icon}</span>
+                  <span style="flex:1; min-width:0;">
+                    <div class="tile-label">${opt.label}</div>
+                    <div class="tile-desc">${opt.desc}</div>
+                  </span>
+                  <span class="tile-check">✓</span>
+                </button>
+              `;
+            }
+            return `
+              <button type="button" class="tile-btn ${singleCls} ${selected ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.value}')">
+                <div class="tile-top">
+                  <span class="tile-icon">${opt.icon}</span>
+                  <span class="tile-check">✓</span>
+                </div>
+                <div>
+                  <div class="tile-label">${opt.label}</div>
+                  <div class="tile-desc">${opt.desc}</div>
+                </div>
+              </button>
+            `;
+          }).join('');
+          bodyHtml += `<div class="options-grid">${tilesHtml}</div>`;
+        } else {
+          const listHtml = q.options.map(opt => {
+            const selected = isMulti
+              ? (Array.isArray(currentVal) && currentVal.includes(opt.value))
+              : currentVal === opt.value;
+            const badgeHtml = opt.badge ? `<span class="${opt.badgeCls || 'popular-pill'}">${opt.badge}</span>` : '';
+            return `
+              <button type="button" class="option-btn ${isMulti ? 'multi' : ''} ${selected ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.value}')">
+                <span class="opt-icon">${opt.icon}</span>
+                <span class="opt-body">
+                  <span class="opt-label">${opt.label} ${badgeHtml}</span>
+                  <span class="opt-desc">${opt.desc}</span>
+                </span>
+                <span class="opt-check">✓</span>
+              </button>
+            `;
+          }).join('');
+          bodyHtml += `<div class="options-list">${listHtml}</div>`;
+        }
+
+        if (q.optional) {
+          const count = answers.bodyConcerns.length;
+          footerHtml = `
+            <div class="nav-row">
+              <button type="button" class="btn-secondary" onclick="prevStep()">→ قبلی</button>
+              <button type="button" class="btn-primary" onclick="finishQuiz()">
+                <span>${count > 0 ? `دیدن روتین من (+${toPersianNum(count)} مورد بدن)` : 'رد کردن و دیدن روتین صورت'}</span>
+                <span>✨</span>
+              </button>
+            </div>
+          `;
+        } else if (isMulti) {
+          const canContinue = answers[q.id].length >= (q.min || 1);
+          footerHtml = `
+            <div class="nav-row">
+              ${currentStep > 0 ? '<button type="button" class="btn-secondary" onclick="prevStep()">→ قبلی</button>' : ''}
+              <button type="button" class="btn-primary" ${canContinue ? '' : 'disabled'} onclick="nextStep()">
+                <span>ادامه (${toPersianNum(answers[q.id].length)} انتخاب)</span>
+                <span>←</span>
+              </button>
+            </div>
+          `;
+        } else {
+          footerHtml = currentStep > 0 ? `
+            <div class="nav-row">
+              <button type="button" class="btn-secondary" onclick="prevStep()" style="width:100%;">→ بازگشت به سوال قبلی</button>
+            </div>
+          ` : '';
+        }
       }
 
       const card = document.getElementById('quizCard');
-      card.style.animation = 'none';
-      card.offsetHeight;
-      card.style.animation = null;
+      if (animate) {
+        card.style.animation = 'none';
+        card.offsetHeight;
+        card.style.animation = null;
+      }
       card.innerHTML = `
         <span class="q-tag">${q.tag}</span>
         <h2 class="q-title">${q.title}</h2>
         <p class="q-hint">${q.hint}</p>
-        <div class="options-list">${optionsHtml}</div>
+        ${bodyHtml}
         ${footerHtml}
       `;
     }
 
+    function selectDual(field, value) {
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+      const wasBothReady = Boolean(answers.makeupHabit && answers.sunTint);
+      answers[field] = value;
+
+      if (answers.makeupHabit && answers.sunTint) {
+        answers.sunscreenPref = `${answers.makeupHabit}_${answers.sunTint}`;
+        SFX.select(2);
+      } else {
+        SFX.select(0);
+      }
+
+      renderQuestion(false);
+
+      // Smoothly auto-advance when user completes both parts for the first time
+      if (!wasBothReady && answers.makeupHabit && answers.sunTint) {
+        autoAdvanceTimer = setTimeout(() => {
+          SFX.next();
+          currentStep++;
+          renderQuestion(true);
+        }, 300);
+      }
+    }
+
     function selectOption(qId, value) {
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
       const q = QUESTIONS[currentStep];
       if (q.type === 'single') {
         answers[qId] = value;
-        renderQuestion();
-        setTimeout(() => {
+        SFX.select(1);
+        renderQuestion(false);
+        autoAdvanceTimer = setTimeout(() => {
           if (currentStep < QUESTIONS.length - 1) {
             currentStep++;
-            renderQuestion();
+            renderQuestion(true);
           } else {
             finishQuiz();
           }
-        }, 210);
+        }, 230);
       } else {
         const arr = answers[qId];
         const idx = arr.indexOf(value);
         if (idx > -1) {
           arr.splice(idx, 1);
+          SFX.deselect();
         } else {
           if (q.max && arr.length >= q.max) {
-            showToast(`حداکثر ${toPersianNum(q.max)} مورد می‌توانید انتخاب کنید`);
+            SFX.limit();
+            showToast(`حداکثر ${toPersianNum(q.max)} مورد می‌تونی انتخاب کنی ✨`);
             return;
           }
           arr.push(value);
+          SFX.select(arr.length);
         }
-        renderQuestion();
+        renderQuestion(false);
       }
     }
 
     function prevStep() {
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
       if (currentStep > 0) {
+        SFX.back();
         currentStep--;
-        renderQuestion();
+        renderQuestion(true);
       }
     }
 
     function nextStep() {
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+      SFX.next();
       if (currentStep < QUESTIONS.length - 1) {
         currentStep++;
-        renderQuestion();
+        renderQuestion(true);
       } else {
         finishQuiz();
       }
     }
 
     function finishQuiz() {
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+      SFX.next();
       showScreen('screen-analyzing');
       const s1 = document.getElementById('aStep1');
       const s2 = document.getElementById('aStep2');
@@ -1404,316 +2224,353 @@
         el.querySelector('span').textContent = '○';
       });
 
-      setTimeout(() => { s1.classList.add('done'); s1.querySelector('span').textContent = '✓'; }, 300);
-      setTimeout(() => { s2.classList.add('done'); s2.querySelector('span').textContent = '✓'; }, 850);
-      setTimeout(() => { s3.classList.add('done'); s3.querySelector('span').textContent = '✓'; }, 1350);
+      setTimeout(() => { s1.classList.add('done'); s1.querySelector('span').textContent = '✓'; SFX.analyzeTick(0); }, 320);
+      setTimeout(() => { s2.classList.add('done'); s2.querySelector('span').textContent = '✓'; SFX.analyzeTick(1); }, 860);
+      setTimeout(() => { s3.classList.add('done'); s3.querySelector('span').textContent = '✓'; SFX.analyzeTick(2); }, 1380);
       setTimeout(() => {
         buildRecommendations();
         renderResults();
         showScreen('screen-results');
-      }, 1750);
+        SFX.reveal();
+        launchSparkles();
+      }, 1820);
     }
 
+    // === V2/V3 CLINICAL-GRADE RECOMMENDATION ENGINE ===
     function buildRecommendations() {
       const skin = answers.skinType;
       const concerns = answers.concerns;
       const age = answers.age;
-      const sun = answers.sunscreenPref;
+      const sun = answers.sunscreenPref || 'nomakeup_colorless';
       const safety = answers.safety;
       const budget = answers.budget;
       const body = answers.bodyConcerns;
 
-      const isSensitiveMode = (skin === 'sensitive' || safety === 'allergy' || safety === 'doctor');
+      const isPregnant = (safety === 'pregnant');
+      const isAllergy = (safety === 'allergy');
+      const isDoctor = (safety === 'doctor');
+      const isSensitiveSkin = (skin === 'sensitive');
+      const isSafeMode = (isSensitiveSkin || isAllergy || isPregnant || isDoctor);
+
       const hasMakeup = sun.startsWith('makeup_');
       const sunTone = sun.endsWith('_light') ? 'light' : (sun.endsWith('_dark') ? 'dark' : 'colorless');
 
-      const baseItems = [];
-      const targetedItems = [];
-      const bodyItems = [];
+      const coreBase = [];
+      const targetedPool = [];
+      const bodyCore = [];
+      const optionalExtras = [];
       const used = new Set();
 
+      function isAllowed(code) {
+        const p = CATALOG[code];
+        if (!p || !p.inStock) return false;
+        if (p.flags && p.flags.paraben) return false;
+        if (isSafeMode && p.flags) {
+          if (p.flags.retinoid) return false;
+          if (p.flags.acid) return false;
+          if (p.flags.ethanol) return false;
+        }
+        return true;
+      }
+
       function addItem(list, code, customReason) {
-        if (!code || used.has(code) || !CATALOG[code]) return;
+        if (!code || used.has(code) || !isAllowed(code)) return false;
         used.add(code);
         list.push({
           ...CATALOG[code],
           customReason: customReason || CATALOG[code].benefit
         });
+        return true;
       }
 
-      // ========== 1. BASE ROUTINE ==========
-      // 1A. Makeup Remover (if daily makeup)
-      if (hasMakeup) {
-        if (isSensitiveMode) {
-          addItem(baseItems, '21950', 'چون آرایش روزانه دارید و پوستتان حساس است، این میسلارواتر بدون ایجاد سوزش، آرایش صورت، چشم و لب را کامل پاک می‌کند.');
-        } else if (skin === 'oily' || skin === 'combination') {
-          addItem(baseItems, '21948', 'برای پاک کردن کامل آرایش روزانه شما بدون مسدود کردن منافذ و با کمک به کاهش چربی اضافه انتخاب شده است.');
-        } else if (skin === 'dry') {
-          addItem(baseItems, '21949', 'آرایش روزانه صورت، چشم و لب را به ملایمت پاک می‌کند و همزمان رطوبت پوست خشک شما را حفظ می‌نماید.');
-        } else {
-          addItem(baseItems, '21947', 'پاکسازی کامل و ملایم آرایش روزانه صورت، چشم و لب با حفظ تعادل طبیعی پوست شما.');
-        }
-      }
-
-      // 1B. Facial Cleanser (NOTE: 21943 normal foam is out of stock -> always excluded)
-      if (isSensitiveMode) {
-        addItem(baseItems, '21954', 'به‌دلیل حساسیت پوستی شما، این ژل شستشوی بدون سولفات و ضدالتهاب انتخاب شد تا بدون قرمزی و کشیدگی پوست را تمیز کند.');
+      // 1A. Facial Cleanser
+      if (isSensitiveSkin || isAllergy || isDoctor) {
+        addItem(coreBase, '21954', 'شوینده بدون سولفات و ضدالتهاب برای تمیزی ملایم بدون قرمزی و کشیدگی.');
       } else if (skin === 'oily') {
         if ((concerns.includes('acne') || concerns.includes('glow')) && budget !== 'economic') {
-          addItem(baseItems, '21897', 'دارای براش سیلیکونی نرم برای پاکسازی عمیق‌تر منافذ باز، کنترل سبوم و جلوگیری از جوش در پوست چرب شما.');
+          addItem(coreBase, '21897', 'براش سیلیکونی نرم برای تخلیه عمقی منافذ باز، کنترل چربی و پیشگیری از جوش.');
         } else {
-          addItem(baseItems, '21952', 'کنترل دقیق چربی اضافه، پاکسازی منافذ باز و پیشگیری از بروز جوش بدون خشک کردن بیش‌ازحد پوست.');
+          addItem(coreBase, '21952', 'کنترل چربی اضافه و تمیزی منافذ پوست چرب بدون خشک کردن صورت.');
         }
       } else if (skin === 'combination') {
         if (concerns.includes('acne')) {
-          addItem(baseItems, '21944', 'فوم سبک آنتی‌باکتریال برای کنترل چربی ناحیه T (پیشانی و بینی) بدون ایجاد خشکی روی گونه‌ها.');
+          addItem(coreBase, '21944', 'فوم سبک آنتی‌باکتریال؛ چربی پیشانی و بینی رو می‌گیره بدون خشکی گونه‌ها.');
         } else {
-          addItem(baseItems, '21951', 'پاکسازی متعادل برای پوست مختلط شما؛ بدون تحریک خشکی گونه‌ها و با پاکسازی کامل آلودگی‌های سطح پوست.');
+          addItem(coreBase, '21951', 'پاکسازی متعادل پوست مختلط بدون تحریک خشکی گونه‌ها.');
         }
       } else if (skin === 'dry') {
-        addItem(baseItems, '21953', 'پاکسازی ملایم پوست خشک شما همراه با حفظ رطوبت و جلوگیری از احساس کشیدگی بعد از شستشو.');
+        addItem(coreBase, '21953', 'شوینده بدون سولفات و رطوبت‌رسان؛ پوست خشک رو بدون کشیدگی تمیز می‌کنه.');
       } else {
-        addItem(baseItems, '21951', 'حفظ سلامت و تعادل پوست نرمال، پاکسازی منافذ و تقویت آنتی‌اکسیدان‌های طبیعی پوست (فاقد سولفات و پارابن).');
+        addItem(coreBase, '21951', 'شوینده ملایم و آنتی‌اکسیدان برای حفظ تعادل و شادابی پوست معمولی.');
       }
 
-      // 1C. Toner (always great for pH & serum absorption; skip if base already has micellar + economic budget to stay compact)
-      if (!hasMakeup || budget !== 'economic') {
-        if (isSensitiveMode) addItem(baseItems, '21942');
-        else if (skin === 'oily' || skin === 'combination') addItem(baseItems, '21940');
-        else if (skin === 'dry') addItem(baseItems, '21941');
-        else addItem(baseItems, '21939');
-      }
-
-      // 1D. Moisturizer / Hydrator
-      if (isSensitiveMode) {
-        addItem(baseItems, '21982', 'بالم مرطوب‌کننده تخصصی پوست حساس برای بازسازی سد دفاعی، کاهش التهاب و حفظ رطوبت بدون ایجاد واکنش.');
+      // 1B. Moisturizer / Hydrator
+      if (isSensitiveSkin || isAllergy) {
+        addItem(coreBase, '21982', 'بالم ترمیم‌کننده و ضدالتهاب؛ قرمزی رو آروم و سد محافظ پوست حساس رو قوی می‌کنه.');
       } else if (skin === 'oily') {
-        addItem(baseItems, '21918', 'بافت ژل-کرم فوق‌العاده سبک و فاقد چربی برای آبرسانی کامل پوست چرب بدون سنگینی یا جوش‌زایی.');
+        addItem(coreBase, '21918', 'ژل-کرم خیلی سبک و بدون چربی؛ آبرسانی عالی بدون سنگینی یا جوش‌زایی.');
       } else if (skin === 'combination') {
-        if (concerns.includes('acne')) addItem(baseItems, '21918');
-        else addItem(baseItems, '21965');
+        if (concerns.includes('acne')) addItem(coreBase, '21918', 'ژل-کرم سبک برای کنترل چربی ناحیه T و آبرسانی همزمان گونه‌ها.');
+        else addItem(coreBase, '21965', 'آبرسان سبک محرک هیالورونیک اسید طبیعی برای شادابی پوست مختلط.');
       } else if (skin === 'dry') {
         if (budget === 'vip') {
-          addItem(baseItems, '21574', 'کرم فوق‌آبرسان و جوانساز لوکس بلک‌بری با طلای ۲۴ عیار و سلول بنیادی برای رفع فوری خشکی و درخشندگی پوست شما.');
+          addItem(coreBase, '21574', 'کرم فوق‌آبرسان طلای ۲۴ عیار و سلول بنیادی برای رفع فوری خشکی و درخشندگی.');
         } else {
-          addItem(baseItems, '21974', 'ترمیم لایه محافظ پوست خشک، جلوگیری از تبخیر رطوبت و ایجاد نرمی و لطافت ماندگار در طول روز.');
+          addItem(coreBase, '21974', 'ترمیم لایه محافظ پوست خشک، حفظ رطوبت و نرمی ماندگار در طول روز.');
         }
       } else {
         if (budget === 'vip') {
-          addItem(baseItems, '21574', 'کرم فوق‌آبرسان و جوانساز بلک‌بری حاوی طلای ۲۴ عیار و هیالورونیک اسید برای شادابی و جوانی پوست نرمال شما.');
+          addItem(coreBase, '21574', 'کرم فوق‌آبرسان و جوانساز طلای ۲۴ عیار بلک‌بری برای شادابی و لطافت.');
         } else {
-          addItem(baseItems, '21965', 'تحریک تولید هیالورونیک اسید طبیعی پوست، حفظ شادابی و جلوگیری از دهیدراته شدن پوست معمولی.');
+          addItem(coreBase, '21965', 'آبرسان محرک هیالورونیک اسید طبیعی برای طراوت و جلوگیری از کم‌آبی پوست.');
         }
       }
 
-      // 1E. Sunscreen (matched to skin type + safety + preferred tint)
-      if (isSensitiveMode) {
-        addItem(baseItems, '22013', 'به‌دلیل شرایط حساس پوست شما، ضدآفتاب فیزیکی (مینرال) بدون فیلتر شیمیایی حساسیت‌زا ایمن‌ترین و بهترین انتخاب است.');
+      // 1C. Sunscreen
+      if (isSensitiveSkin || isAllergy) {
+        addItem(coreBase, '22013', 'ضدآفتاب فیزیکی (مینرال) بی‌رنگ؛ ایمن‌ترین محافظت برابر آفتاب و نور آبی بدون تحریک.');
       } else if (skin === 'oily' || skin === 'combination') {
-        if (sunTone === 'light') addItem(baseItems, '22006');
-        else if (sunTone === 'dark') addItem(baseItems, '22007');
-        else addItem(baseItems, '22005');
+        if (sunTone === 'light') addItem(coreBase, '22006');
+        else if (sunTone === 'dark') addItem(coreBase, '22007');
+        else addItem(coreBase, '22005');
       } else if (skin === 'dry') {
-        if (sunTone === 'light') addItem(baseItems, '22011');
-        else if (sunTone === 'dark') addItem(baseItems, '22012');
-        else addItem(baseItems, '22010');
+        if (sunTone === 'light') addItem(coreBase, '22011');
+        else if (sunTone === 'dark') addItem(coreBase, '22012');
+        else addItem(coreBase, '22010');
       } else {
-        if (sunTone === 'light') addItem(baseItems, '22001');
-        else if (sunTone === 'dark') addItem(baseItems, '22002');
-        else addItem(baseItems, '22000');
+        if (sunTone === 'light') addItem(coreBase, '22001');
+        else if (sunTone === 'dark') addItem(coreBase, '22002');
+        else addItem(coreBase, '22000');
       }
 
-      // ========== 2. TARGETED TREATMENTS ==========
-      // Redness & Sensitivity
-      if (concerns.includes('redness') || safety === 'allergy') {
-        addItem(targetedItems, '21983', 'حاوی سرامید و امگا ۳، ۶ و ۹ برای تسکین سریع قرمزی، التهاب و بازسازی سد محافظتی پوست.');
+      // 2. TARGETED TREATMENTS
+      if (concerns.includes('redness') || isAllergy) {
+        addItem(targetedPool, '21983', 'سرامید و امگا ۳، ۶ و ۹ برای تسکین سریع قرمزی و بازسازی سد پوست.');
         if (concerns.includes('redness') && budget === 'economic') {
-          addItem(targetedItems, '21990');
+          addItem(targetedPool, '21990');
         }
       }
 
-      // Acne & Pores
       if (concerns.includes('acne')) {
         if (budget === 'hybrid' || budget === 'vip') {
-          addItem(targetedItems, '22037', 'انتخاب شماره یک برای دغدغه جوش و منافذ باز شما؛ ۱۰٪ نیاسینامید و زینک بلک‌بری چربی را کنترل و منافذ را جمع می‌کند.');
-          if (!isSensitiveMode && skin === 'oily') {
-            addItem(targetedItems, '22014', 'برای استفاده موضعی روی جوش‌های فعال جهت خشک شدن سریع‌تر و جلوگیری از باقی ماندن جای جوش.');
+          if (isSensitiveSkin || isAllergy) {
+            addItem(targetedPool, '22045', 'کرم ضدآکنه ملایم و بدون الکل برای کنترل جوش بدون تحریک پوست حساس.');
+          } else {
+            addItem(targetedPool, '22037', 'سرم ۱۰٪ نیاسینامید و زینک بلک‌بری؛ کنترل سریع چربی، جمع کردن منافذ و رفع جوش.');
+            if (!isSafeMode && skin === 'oily') {
+              addItem(targetedPool, '22014', 'استفاده موضعی روی جوش‌های فعال برای خشک شدن سریع‌تر و جلوگیری از جای جوش.');
+            }
           }
         } else {
-          if (skin === 'oily' || skin === 'combination') {
-            addItem(targetedItems, '22014');
-            if (!isSensitiveMode) addItem(targetedItems, '21975');
+          if (!isSafeMode && (skin === 'oily' || skin === 'combination')) {
+            addItem(targetedPool, '22014');
+            addItem(targetedPool, '21975');
           } else {
-            addItem(targetedItems, '22045');
+            addItem(targetedPool, '22045', 'کرم ضدآکنه ملایم بدون اسید؛ کاهش التهاب جوش و جلوگیری از لک جای جوش.');
           }
         }
       }
 
-      // Spots & Brightening
       if (concerns.includes('spots')) {
         if (budget === 'hybrid' || budget === 'vip') {
-          addItem(targetedItems, '22038', 'سرم تخصصی ۲٪ آلفا آربوتین بلک‌بری با هدف‌گیری مستقیم ملانین، لک‌های پوستی و تیرگی‌ها را به‌تدریج محو و رنگ پوست را شفاف می‌کند.');
-          if (budget === 'vip' && !isSensitiveMode) {
-            addItem(targetedItems, '21424', 'در ترکیب با آلفا آربوتین، درخشندگی پوست را چندبرابر کرده و مانع ایجاد لک‌های جدید می‌شود.');
+          addItem(targetedPool, '22038', 'سرم ۲٪ آلفا آربوتین بلک‌بری؛ کمرنگ کردن هدفمند لک و یکدست شدن رنگ پوست.');
+          if (budget === 'vip') {
+            addItem(targetedPool, '21424', 'ویتامین C پایدار ۱۲٪ برای شفافیت دوچندان و جلوگیری از لک جدید.');
           }
         } else {
-          addItem(targetedItems, '22036');
-          if (!isSensitiveMode) addItem(targetedItems, '22047');
+          if (isSafeMode) {
+            addItem(targetedPool, '22047', 'کرم شب روشن‌کننده بدون لایه‌بردار؛ ایمن برای کنترل لک بدون تحریک پوست.');
+            addItem(targetedPool, '22046');
+          } else {
+            addItem(targetedPool, '22036');
+            addItem(targetedPool, '22047');
+          }
         }
       }
 
-      // Wrinkles & Firming
-      if (concerns.includes('wrinkles') || (age === 'over45' && targetedItems.length < 2)) {
+      if (concerns.includes('wrinkles') || (age === 'over45' && targetedPool.length < 2)) {
         if (budget === 'vip') {
-          if (!isSensitiveMode && (age === '35to45' || age === 'over45')) {
-            addItem(targetedItems, '22162', 'قوی‌ترین سرم جوانساز شب بلک‌بری با رتینول و پپتید برای کاهش محسوس خطوط و تحریک تولید کلاژن.');
+          if (!isSafeMode && (age === '35to45' || age === 'over45')) {
+            addItem(targetedPool, '22162', 'سرم ۰٫۲٪ رتینول و پپتید بلک‌بری (۱ تا ۲ شب در هفته) برای کاهش محسوس چروک.');
           } else {
-            addItem(targetedItems, '22094', 'سرم لوکس طلای ۲۴ عیار و خاویار بلک‌بری؛ جوانسازی و کاهش چروک با بالاترین سازگاری برای پوست شما.');
+            addItem(targetedPool, '22094', 'سرم طلای ۲۴ عیار و خاویار بلک‌بری؛ جوانسازی عمقی و ایمن بدون رتینول.');
           }
-          addItem(targetedItems, '22092', 'کرم تخصصی سلول بنیادی و جلبک دریایی بلک‌بری برای رفع افتادگی و بازسازی عمقی ساختار پوست.');
+          addItem(targetedPool, '22092', 'کرم سلول بنیادی گوجی بری برای سفتی پوست و کاهش افتادگی (فاقد رتینول).');
         } else if (budget === 'hybrid') {
-          if (!isSensitiveMode && (age === '35to45' || age === 'over45')) {
-            addItem(targetedItems, '22162', 'رتینول و پپتید بلک‌بری در شب، فرآیند نوسازی سلولی و کلاژن‌سازی پوست شما را به‌شکل محسوسی فعال می‌کند.');
-          } else if (isSensitiveMode) {
-            addItem(targetedItems, '22094', 'به‌دلیل حساسیت پوست، به‌جای رتینول این سرم ضدچروک طلای ۲۴ عیار انتخاب شد تا بدون تحریک پوست، چروک‌ها را کاهش دهد.');
+          if (!isSafeMode && (age === '35to45' || age === 'over45')) {
+            addItem(targetedPool, '22162', 'سرم شب ۰٫۲٪ رتینول و پپتید بلک‌بری برای کلاژن‌سازی قوی و نوسازی پوست.');
+          } else if (isSafeMode) {
+            addItem(targetedPool, '22094', 'به‌دلیل اولویت ایمنی، به‌جای رتینول سرم جوانساز طلای ۲۴ عیار (فاقد رتینول) انتخاب شد.');
           } else {
-            addItem(targetedItems, '21424', 'ویتامین C پایدار ۱۲٪ و پپتیدهای بلک‌بری برای شروع جوانسازی، افزایش الاستیسیته و شفافیت چهره.');
+            addItem(targetedPool, '21424', 'سرم ۱۲٪ ویتامین C پایدار و پپتید برای پیشگیری از خطوط و افزایش سفتی پوست.');
           }
         } else {
-          addItem(targetedItems, '21988');
-          if (age === '35to45' || age === 'over45') addItem(targetedItems, '21989');
+          if (isSafeMode) {
+            addItem(targetedPool, '21989', 'کرم روز سفت‌کننده فاقد رتینوئید برای حفظ استحکام پوست با ایمنی کامل.');
+            if (skin === 'dry' || skin === 'normal') addItem(targetedPool, '22161');
+          } else {
+            addItem(targetedPool, '21988');
+            if (age === '35to45' || age === 'over45') addItem(targetedPool, '21989');
+          }
         }
       }
 
-      // Deep Hydration
       if (concerns.includes('hydration')) {
         if (budget === 'hybrid' || budget === 'vip') {
           if (skin === 'oily') {
-            addItem(targetedItems, '21910', 'سرم آبرسان سبک مخصوص پوست چرب برای رفع دهیدراتگی بدون سنگینی روی پوست.');
+            addItem(targetedPool, '21910', 'سرم آبرسان سبک مخصوص پوست چرب؛ رفع کم‌آبی بدون سنگینی یا جوش.');
           } else {
-            addItem(targetedItems, '22039', 'سرم تخصصی ۲٪ هیالورونیک اسید و دکسپانتنول بلک‌بری برای آبرسانی چندلایه، نرمی و ترمیم سریع خشکی پوست.');
+            addItem(targetedPool, '22039', 'سرم ۲٪ هیالورونیک اسید و B5 بلک‌بری برای آبرسانی عمیق و نرمی فوری.');
           }
         } else {
-          if (skin === 'oily' || skin === 'combination') addItem(targetedItems, '21910');
-          else if (skin === 'dry') addItem(targetedItems, '22161');
-          else addItem(targetedItems, '22044');
+          if (skin === 'oily' || skin === 'combination') addItem(targetedPool, '21910');
+          else if (skin === 'dry') addItem(targetedPool, '22161');
+          else addItem(targetedPool, '22044');
         }
       }
 
-      // Eye Care
       if (concerns.includes('eye')) {
         if (budget === 'vip') {
-          addItem(targetedItems, '22164', 'سرم دور چشم کافئین و پپتید بلک‌بری برای رفع سریع تیرگی، پف و آثار خستگی در صبح و شب.');
-          addItem(targetedItems, '22240', 'کرم دور چشم سلول بنیادی بلک‌بری برای پر کردن خطوط ریز و افزایش استحکام پوست اطراف چشم.');
+          addItem(targetedPool, '22164', 'سرم دور چشم کافئین و پپتید برای کاهش سریع پف، تیرگی و خستگی (فاقد رتینوئید).');
+          if (!isSafeMode) {
+            addItem(targetedPool, '22240', 'کرم دور چشم سلول بنیادی با سری سرامیکی برای پر کردن خطوط ریز و استحکام.');
+          } else {
+            addItem(targetedPool, '21902', 'کرم دور چشم ملایم MND با غلتک فلزی (فاقد رتینوئید) برای تقویت دور چشم.');
+          }
         } else if (budget === 'hybrid') {
-          if (age === 'over45') addItem(targetedItems, '22240');
-          else addItem(targetedItems, '22164');
+          if (!isSafeMode && age === 'over45') addItem(targetedPool, '22240');
+          else addItem(targetedPool, '22164');
         } else {
-          addItem(targetedItems, '21902');
+          addItem(targetedPool, '21902');
         }
       }
 
-      // Glow & Deep Cleansing
       if (concerns.includes('glow')) {
         if (budget === 'vip') {
-          addItem(targetedItems, '21424');
-          if (!isSensitiveMode) addItem(targetedItems, '22163', 'سرم لایه‌بردار آنزیمی بلک‌بری (هفته‌ای ۲ شب) برای حذف سلول‌های مرده و ایجاد پوستی صاف و درخشان.');
+          addItem(targetedPool, '21424');
+          if (!isSafeMode) addItem(targetedPool, '22163', 'سرم لایه‌بردار آنزیمی AHA/BHA (۱ تا ۲ شب در هفته) برای پوستی صاف و درخشان.');
+          else addItem(targetedPool, '21976', 'ماسک خاک رس روشن‌کننده بدون اسید و الکل برای شفافیت ملایم پوست.');
         } else if (budget === 'hybrid') {
-          addItem(targetedItems, '21424');
-          if (!isSensitiveMode) {
-            addItem(targetedItems, (skin === 'oily' || skin === 'combination') ? '21968' : '21976');
+          addItem(targetedPool, '21424');
+          if (!isSafeMode) {
+            addItem(targetedPool, (skin === 'oily' || skin === 'combination') ? '21975' : '21976');
+          } else {
+            addItem(targetedPool, '21976');
           }
         } else {
-          if (!isSensitiveMode) {
-            addItem(targetedItems, (skin === 'oily' || skin === 'combination') ? '21841' : '22091');
-            addItem(targetedItems, (skin === 'oily' || skin === 'combination') ? '21968' : '21976');
+          if (!isSafeMode) {
+            addItem(targetedPool, (skin === 'oily' || skin === 'combination') ? '21975' : '21976');
+            addItem(targetedPool, '22091');
           } else {
-            addItem(targetedItems, '21987');
+            addItem(targetedPool, '21976', 'ماسک خاک رس روشن‌کننده بدون اسید و الکل؛ شفاف‌کننده ایمن برای پوستت.');
           }
         }
       }
 
-      // Fallback if targeted is somehow empty
-      if (targetedItems.length === 0) {
-        if (budget === 'economic') addItem(targetedItems, '21976');
-        else addItem(targetedItems, '21424');
+      if (targetedPool.length === 0) {
+        if (budget === 'economic') addItem(targetedPool, '21976');
+        else addItem(targetedPool, '21424');
       }
 
-      // ========== 3. OPTIONAL BODY & FOOT ==========
-      if (body.includes('body_dry')) {
-        addItem(bodyItems, '21978');
-        addItem(bodyItems, '21986');
+      // 3. FOCUSED CORE (4-5 items) vs OPTIONAL BOOSTERS
+      const coreItems = [...coreBase, ...targetedPool.slice(0, 2)];
+
+      if (hasMakeup) {
+        if (isSensitiveSkin || isAllergy || isDoctor) {
+          addItem(optionalExtras, '21950', 'پاک‌کننده ملایم آرایش صورت، چشم و لب بدون سوزش پوست حساس.');
+        } else if (skin === 'oily' || skin === 'combination') {
+          addItem(optionalExtras, '21948', 'پاک‌کننده آرایش روزانه بدون بستن منافذ و همراه با کنترل چربی.');
+        } else if (skin === 'dry') {
+          addItem(optionalExtras, '21949', 'پاک‌کننده ملایم آرایش همراه با حفظ رطوبت پوست خشک.');
+        } else {
+          addItem(optionalExtras, '21947', 'پاک‌کننده ملایم آرایش صورت، چشم و لب با حفظ تعادل پوست.');
+        }
       }
-      if (body.includes('body_dark')) {
-        addItem(bodyItems, '21919');
-        addItem(bodyItems, '21964');
-      }
-      if (body.includes('foot_crack')) {
-        addItem(bodyItems, '21963');
-        addItem(bodyItems, '21979');
-      }
-      if (body.includes('body_acne')) {
-        addItem(bodyItems, '21985');
-        addItem(bodyItems, '21980');
-      }
-      if (body.includes('body_firm')) {
-        addItem(bodyItems, '21585');
-      }
-      if (body.includes('sweat')) {
-        addItem(bodyItems, '22233');
-      }
+
+      if (isSensitiveSkin || isAllergy || isDoctor) addItem(optionalExtras, '21942');
+      else if (skin === 'oily' || skin === 'combination') addItem(optionalExtras, '21940');
+      else if (skin === 'dry') addItem(optionalExtras, '21941');
+      else addItem(optionalExtras, '21939');
+
+      targetedPool.slice(2).forEach(it => optionalExtras.push(it));
+
+      // 4. OPTIONAL BODY & FOOT
+      if (body.includes('body_dry')) { addItem(bodyCore, '21978'); addItem(optionalExtras, '21986'); }
+      if (body.includes('body_dark')) { addItem(bodyCore, '21919'); addItem(optionalExtras, '21964'); }
+      if (body.includes('foot_crack')) { addItem(bodyCore, '21963'); addItem(optionalExtras, '21979'); }
+      if (body.includes('body_acne')) { addItem(bodyCore, '21985'); addItem(optionalExtras, '21980'); }
+      if (body.includes('body_firm')) { addItem(bodyCore, '21585'); }
+      if (body.includes('sweat')) { addItem(bodyCore, '22233'); }
 
       recommendedSections = [
         {
-          id: 'base',
-          title: '۱. روتین پایه و ضروری شما',
-          sub: 'گام‌های کلیدی که پایه سلامت و شادابی پوستتان را می‌سازند (می‌توانید تیک هر مورد را تغییر دهید)',
-          items: baseItems
-        },
-        {
-          id: 'targeted',
-          title: '۲. محصولات درمانی و هدفمند',
-          sub: 'انتخاب‌شده دقیقاً برای رفع دغدغه‌های اصلی شما متناسب با سطح بودجه',
-          items: targetedItems
+          id: 'core',
+          title: '۱. روتین اصلی پیشنهادی تو',
+          sub: 'مهم‌ترین گام‌ها برای شروع نتیجه (با لمس هر کارت می‌تونی تیکش رو کم یا زیاد کنی)',
+          defaultChecked: true,
+          collapsible: false,
+          items: coreItems
         }
       ];
 
-      if (bodyItems.length > 0) {
+      if (bodyCore.length > 0) {
         recommendedSections.push({
           id: 'body',
-          title: '۳. مراقبت مکمل بدن و پا',
-          sub: 'بر اساس دغدغه‌هایی که در بخش اختیاری انتخاب کردید',
-          items: bodyItems
+          title: '۲. مراقبت بدن و پا (انتخاب تو)',
+          sub: 'بهترین محصول اصلی برای دغدغه‌های بدنی که انتخاب کردی',
+          defaultChecked: true,
+          collapsible: false,
+          items: bodyCore
+        });
+      }
+
+      if (optionalExtras.length > 0) {
+        recommendedSections.push({
+          id: 'extras',
+          title: 'مکمل‌های اختیاری برای نتیجه سریع‌تر',
+          sub: 'در صورت تمایل می‌تونی هر کدوم رو به سبدت اضافه کنی',
+          defaultChecked: false,
+          collapsible: true,
+          items: optionalExtras
         });
       }
 
       selectedCodes = new Set();
-      recommendedSections.forEach(sec => sec.items.forEach(item => selectedCodes.add(item.code)));
+      recommendedSections.forEach(sec => {
+        if (sec.defaultChecked) {
+          sec.items.forEach(item => selectedCodes.add(item.code));
+        }
+      });
     }
 
     function buildProfileText() {
       const skin = answers.skinType;
       const concernsText = answers.concerns.map(c => CONCERN_LABELS[c]).join('، ');
       const skinAdvice = {
-        dry: 'پوست شما نیاز جدی به بازسازی سد رطوبتی و جلوگیری از تبخیر آب دارد؛ بنابراین شوینده ملایم، رطوبت‌رسانی لایه‌ای و ترکیبات مغذی در اولویت قرار گرفته‌اند.',
-        oily: 'کلید زیبایی پوست شما کنترل هوشمند سبوم بدون ایجاد خشکی است؛ روتین زیر با بافت‌های سبک و فاقد چربی، منافذ را تمیز و براقیت پوست را متعادل می‌کند.',
-        combination: 'پوست مختلط به تعادل هوشمند نیاز دارد تا چربی ناحیه پیشانی و بینی کنترل شود بدون اینکه گونه‌ها دچار خشکی و کشیدگی شوند.',
-        normal: 'پوست شما پایه متعادلی دارد؛ با یک روتین محافظتی و هدفمند می‌توانید این شادابی را حفظ کرده و دغدغه‌های مشخصتان را به‌سرعت برطرف کنید.',
-        sensitive: 'اولویت اول پوست شما آرامش‌بخشی و ترمیم سد دفاعی است؛ تمام محصولات پیشنهادی با فرمولاسیون ملایم و سازگار با پوست حساس انتخاب شده‌اند.'
+        dry: 'پوستت نیاز به آبرسانی لایه‌ای و قفل کردن رطوبت داره تا حس کشیدگی و خشکی کامل بره.',
+        oily: 'قلق زیبایی پوستت کنترل هوشمند چربی بدون خشک کردنشه تا منافذ تمیز بمونن و جوش نزنه.',
+        combination: 'روتینت طوری چیده شده که چربی پیشانی و بینی کنترل بشه و همزمان گونه‌ها نرم و پرآب بمونن.',
+        normal: 'پوستت پایه خیلی خوبی داره؛ با این روتین هم شادابیش حفظ می‌شه هم سریع روی هدفت نتیجه می‌گیری.',
+        sensitive: 'اولویت اولت آرامش و تقویت سد پوستیه؛ همه گزینه‌ها کاملاً ملایم، بدون سولفات و بدون الکل انتخاب شدن.'
       };
-      return `${skinAdvice[skin]} تمرکز درمانی شما روی «${concernsText}» تنظیم شده است.`;
+      return `${skinAdvice[skin]} تمرکز اصلی روی «${concernsText}» هست.`;
     }
 
     function buildRoutineSchedule() {
-      const allItems = recommendedSections
+      const allFaceItems = recommendedSections
         .filter(s => s.id !== 'body')
-        .flatMap(s => s.items);
+        .flatMap(s => s.items)
+        .filter(item => selectedCodes.has(item.code) && item.time !== 'body');
 
       const morning = [];
       const night = [];
       const weekly = [];
+      const specialNotes = [];
 
-      // Order helper
+      const hasNiacinamide10 = allFaceItems.some(i => i.code === '22037');
+      const hasAcidInSelected = allFaceItems.some(i => i.flags && i.flags.acid);
+      const hasRetinol = allFaceItems.some(i => i.code === '22162');
+
       const priorityOrder = (item) => {
         const t = item.title;
         if (t.includes('میسلارواتر') || t.includes('پاک کننده آرایش')) return 1;
@@ -1727,71 +2584,127 @@
         return 9;
       };
 
-      const sorted = [...allItems].sort((a, b) => priorityOrder(a) - priorityOrder(b));
+      const sorted = [...allFaceItems].sort((a, b) => priorityOrder(a) - priorityOrder(b));
 
       sorted.forEach(item => {
+        if (item.code === '22162') {
+          weekly.push(`<strong>${item.title}</strong>: ۱ تا ۲ شب در هفته روی پوست تمیز و خشک (نگهداری در یخچال زیر ۱۰ درجه + تست حساسیت روی بازو).`);
+          return;
+        }
         if (item.time === 'weekly') {
-          weekly.push(`<strong>${item.title}</strong>: ۱ تا ۲ بار در هفته روی پوست تمیز استفاده شود.`);
-        } else {
-          if (item.time === 'morning' || item.time === 'both') {
-            const extra = item.title.includes('ضد آفتاب') ? ' (آخرین مرحله صبح؛ هر ۲ تا ۳ ساعت تمدید شود)' : '';
-            morning.push(`<strong>${item.title}</strong>${extra}`);
-          }
-          if (item.time === 'night' || item.time === 'both') {
-            const extra = item.title.includes('رتینول') ? ' (فقط شب‌ها؛ هفته‌های اول یک شب در میان استفاده شود)' : '';
-            night.push(`<strong>${item.title}</strong>${extra}`);
-          }
+          weekly.push(`<strong>${item.title}</strong>: ۱ تا ۲ بار در هفته روی پوست تمیز استفاده بشه.`);
+          return;
+        }
+        if (item.code === '22037' && hasAcidInSelected) {
+          morning.push(`<strong>${item.title}</strong> (صبح‌ها مصرف بشه تا با محصول اسیدی شب تداخل نگیره)`);
+          return;
+        }
+
+        let morningExtra = '';
+        let nightExtra = '';
+        if (item.title.includes('ضد آفتاب')) morningExtra = ' (آخرین مرحله صبح؛ در معرض نور هر چند ساعت تمدید بشه)';
+        if (item.code === '22092' || item.code === '21574') {
+          morningExtra = ' (با ضربات آرام انگشت / حرکت پیانویی)';
+          nightExtra = ' (با ضربات آرام انگشت / حرکت پیانویی)';
+        }
+        if (item.code === '21902' || item.code === '22240') {
+          morningExtra = ' (با سری غلتکی/سرامیکی و بدون فشار زیاد)';
+          nightExtra = ' (با سری غلتکی/سرامیکی و بدون فشار زیاد)';
+        }
+        if (item.code === '22036') nightExtra = ' (۱ تا ۲ ساعت قبل از خواب روی لک‌ها)';
+
+        if (item.time === 'morning' || item.time === 'both') {
+          morning.push(`<strong>${item.title}</strong>${morningExtra}`);
+        }
+        if (item.time === 'night' || item.time === 'both') {
+          night.push(`<strong>${item.title}</strong>${nightExtra}`);
         }
       });
 
-      return { morning, night, weekly };
+      if (hasRetinol) {
+        specialNotes.push('❄️ سرم رتینول بلک‌بری رو حتماً در یخچال (دمای زیر ۱۰ درجه) نگه دار و در طول روز ضدآفتاب رو منظم تمدید کن.');
+      }
+      if (hasNiacinamide10 && hasAcidInSelected) {
+        specialNotes.push('⏱️ برای جلوگیری از تحریک پوست، سرم ۱۰٪ نیاسینامید در صبح و محصول اسیدی در شب جدا شدن.');
+      }
+
+      return { morning, night, weekly, specialNotes };
+    }
+
+    function renderProductCardHtml(item) {
+      const isChecked = selectedCodes.has(item.code);
+      const brandClass = item.brand === 'Blackberry' ? 'blackberry' : 'mnd';
+      const brandLabel = item.brand === 'Blackberry' ? 'Blackberry VIP' : 'MND';
+      const volBadge = item.volShort ? `<span class="vol-pill">${item.volShort}</span>` : '';
+      return `
+        <div class="product-card ${isChecked ? 'checked' : ''}" id="card-${item.code}" onclick="toggleProduct('${item.code}')">
+          <div class="prod-img-wrap">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:24px>🧴</span>';" />
+          </div>
+          <div class="prod-info">
+            <div class="prod-top-row">
+              <div class="badges-row">
+                <span class="brand-badge ${brandClass}">${brandLabel}</span>
+                ${volBadge}
+                <span class="role-badge">${item.role}</span>
+              </div>
+              <span class="prod-checkbox">✓</span>
+            </div>
+            <div class="prod-title">${item.title}</div>
+            <div class="prod-reason"><strong>چرا برات خوبه؟</strong> ${item.customReason}</div>
+          </div>
+        </div>
+      `;
     }
 
     function renderResults() {
-      const isSensitiveMode = (answers.skinType === 'sensitive' || answers.safety === 'allergy' || answers.safety === 'doctor');
+      const safety = answers.safety;
+      const isSafeMode = (answers.skinType === 'sensitive' || safety === 'allergy' || safety === 'pregnant' || safety === 'doctor');
       const concernChips = answers.concerns.map(c => `<span class="p-chip">${CONCERN_LABELS[c]}</span>`).join('');
+      const safetyChip = safety !== 'safe' ? `<span class="p-chip">🛡️ ${SAFETY_LABELS[safety]}</span>` : '';
 
       let medicalHtml = '';
-      if (isSensitiveMode) {
+      if (isSafeMode) {
+        let alertHeading = 'حالت ایمن پوست حساس فعاله:';
+        let alertMsg = 'برای سلامت پوستت، همه محصولات حاوی رتینوئید، الکل و اسیدهای لایه‌بردار خودکار حذف و با گزینه‌های ملایم و ضدآفتاب فیزیکی جایگزین شدن.';
+        if (safety === 'pregnant') {
+          alertHeading = 'حالت ایمن بارداری و شیردهی فعاله:';
+          alertMsg = 'برای ایمنی کامل خودت و نوزاد، همه ترکیبات رتینوئیدی، اسیدهای لایه‌بردار و الکل به‌طور کامل از لیست حذف شدن. پیش از شروع هر محصول جدید، مشورت با پزشکت هم توصیه می‌شه.';
+        } else if (safety === 'doctor') {
+          alertHeading = 'حالت ایمن همراه با درمان پزشک فعاله:';
+          alertMsg = 'ترکیبات تداخلی (رتینوئیدها و اسیدها) حذف شدن تا روتین پایه کاملاً ملایم بمونه. در صورت مصرف داروی نسخه‌ای، با پزشکت هم هماهنگ کن.';
+        }
         medicalHtml = `
           <div class="medical-alert">
-            <span style="font-size:18px; line-height:1;">🛡️</span>
-            <div>
-              <strong>حالت ایمن پوست حساس فعال شد:</strong> برای حفظ سلامت پوست شما، ترکیبات قوی و لایه‌بردارهای اسیدی یا رتینول به‌طور خودکار از لیست حذف شدند و گزینه‌های ملایم و ضدآفتاب فیزیکی جایگزین شدند. ${answers.safety === 'doctor' ? 'در صورت مصرف داروی نسخه‌ای یا بارداری، قبل از شروع محصولات جدید با پزشک خود نیز هماهنگ کنید.' : ''}
-            </div>
+            <span style="font-size:18px; line-height:1;">${safety === 'pregnant' ? '🤰' : '🛡️'}</span>
+            <div><strong>${alertHeading}</strong> ${alertMsg}</div>
           </div>
         `;
       }
 
       let sectionsHtml = recommendedSections.map(sec => {
-        const cardsHtml = sec.items.map(item => {
-          const isChecked = selectedCodes.has(item.code);
-          const brandClass = item.brand === 'Blackberry' ? 'blackberry' : 'mnd';
-          const brandLabel = item.brand === 'Blackberry' ? 'Blackberry VIP' : 'MND';
+        const cardsHtml = sec.items.map(renderProductCardHtml).join('');
+        if (sec.collapsible) {
           return `
-            <div class="product-card ${isChecked ? 'checked' : ''}" id="card-${item.code}" onclick="toggleProduct('${item.code}')">
-              <div class="prod-img-wrap">
-                <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:24px>🧴</span>';" />
-              </div>
-              <div class="prod-info">
-                <div class="prod-top-row">
-                  <div class="badges-row">
-                    <span class="brand-badge ${brandClass}">${brandLabel}</span>
-                    <span class="role-badge">${item.role}</span>
-                  </div>
-                  <span class="prod-checkbox">✓</span>
+            <details class="extras-accordion" ontoggle="SFX.tab()">
+              <summary>
+                <div>
+                  <div class="extras-sum-title">✨ ${sec.title}</div>
+                  <div class="extras-sum-sub">${sec.sub}</div>
                 </div>
-                <div class="prod-title">${item.title}</div>
-                <div class="prod-reason"><strong>چرا برای شما؟</strong> ${item.customReason}</div>
+                <span class="extras-chevron">+ ${toPersianNum(sec.items.length)} مکمل ▾</span>
+              </summary>
+              <div class="extras-body">
+                <div class="product-list">${cardsHtml}</div>
               </div>
-            </div>
+            </details>
           `;
-        }).join('');
-
+        }
         return `
           <div>
             <div class="section-header">
               <h3 class="section-title">${sec.title}</h3>
+              <span class="section-count-pill">${toPersianNum(sec.items.length)} محصول</span>
             </div>
             <p class="section-sub">${sec.sub}</p>
             <div class="product-list">${cardsHtml}</div>
@@ -1799,37 +2712,33 @@
         `;
       }).join('');
 
-      const schedule = buildRoutineSchedule();
-      const hasWeekly = schedule.weekly.length > 0;
-
       const routineHtml = `
-        <div class="routine-card">
-          <h3 class="section-title">🗓️ برنامه پیشنهادی مصرف شما</h3>
-          <p class="section-sub" style="margin-top:4px;">ترتیب دقیق استفاده برای گرفتن بهترین نتیجه در کوتاه‌ترین زمان</p>
-          <div class="routine-tabs">
-            <button type="button" class="r-tab ${activeRoutineTab === 'morning' ? 'active' : ''}" onclick="switchRoutineTab('morning', this)">☀️ روتین صبح</button>
-            <button type="button" class="r-tab ${activeRoutineTab === 'night' ? 'active' : ''}" onclick="switchRoutineTab('night', this)">🌙 روتین شب</button>
-            ${hasWeekly ? `<button type="button" class="r-tab ${activeRoutineTab === 'weekly' ? 'active' : ''}" onclick="switchRoutineTab('weekly', this)">✨ هفتگی</button>` : ''}
-          </div>
+        <div class="routine-card" id="routineCardWrap">
+          <h3 class="section-title">🗓️ برنامه پیشنهادی مصرف تو</h3>
+          <p class="section-sub" style="margin-top:4px;">بر اساس محصولاتی که تیک زدی، خودکار مرتب می‌شه</p>
+          <div class="routine-tabs" id="routineTabsBar"></div>
           <div id="routineStepsList" class="routine-steps"></div>
+          <div id="routineNotesWrap"></div>
         </div>
       `;
 
       const persuasionHtml = `
         <div class="order-info-box">
-          <strong>🌿 آماده شروع تغییر پوستتان هستید؟</strong><br/>
-          تمام محصولات بالا با <strong>ضمانت اصالت و موجودی مستقیم</strong> آماده ارسال هستند. می‌توانید تیک هر محصولی را که مایل هستید بگذارید یا بردارید و سپس با یک لمس روی دکمه پایین، لیست آماده را برای استعلام قیمت و ثبت سفارش در ایتا ارسال کنید.
+          <strong>🌿 آماده شروع تغییر پوستت هستی؟</strong><br/>
+          همه محصولات بالا با <strong>ضمانت اصالت و موجودی مستقیم</strong> آماده ارسال هستن. هر محصولی رو که می‌خوای تیک بزن و با یک لمس، لیست آماده رو برای استعلام قیمت و سفارش در ایتا بفرست.
         </div>
-        <button type="button" class="restart-link" onclick="restartQuiz()">انجام مجدد آزمون برای فرد دیگر ↺</button>
+        <button type="button" class="restart-link" onclick="restartQuiz()">انجام مجدد تست برای فرد دیگر ↺</button>
       `;
 
       document.getElementById('resultsContainer').innerHTML = `
         <div class="profile-card">
-          <div class="profile-eyebrow">✦ نتیجه تحلیل هوشمند پوست شما</div>
+          <div class="profile-eyebrow">✦ نتیجه تحلیل هوشمند پوست تو</div>
           <div class="profile-title">${SKIN_LABELS[answers.skinType]}</div>
           <p class="profile-summary">${buildProfileText()}</p>
           <div class="profile-chips">
             <span class="p-chip">${BUDGET_LABELS[answers.budget]}</span>
+            <span class="p-chip">${AGE_LABELS[answers.age]}</span>
+            ${safetyChip}
             ${concernChips}
           </div>
         </div>
@@ -1839,38 +2748,65 @@
         ${persuasionHtml}
       `;
 
-      renderRoutineSteps(schedule);
+      refreshRoutineUI();
       updateSelectedBadge();
     }
 
-    function renderRoutineSteps(schedule) {
+    function refreshRoutineUI() {
+      const schedule = buildRoutineSchedule();
+      const hasWeekly = schedule.weekly.length > 0;
+      if (activeRoutineTab === 'weekly' && !hasWeekly) activeRoutineTab = 'morning';
+
+      const tabsEl = document.getElementById('routineTabsBar');
+      if (tabsEl) {
+        tabsEl.innerHTML = `
+          <button type="button" class="r-tab ${activeRoutineTab === 'morning' ? 'active' : ''}" onclick="switchRoutineTab('morning')">☀️ صبح</button>
+          <button type="button" class="r-tab ${activeRoutineTab === 'night' ? 'active' : ''}" onclick="switchRoutineTab('night')">🌙 شب</button>
+          ${hasWeekly ? `<button type="button" class="r-tab ${activeRoutineTab === 'weekly' ? 'active' : ''}" onclick="switchRoutineTab('weekly')">✨ هفتگی</button>` : ''}
+        `;
+      }
+
       const list = schedule[activeRoutineTab] || [];
       const el = document.getElementById('routineStepsList');
-      if (!el) return;
-      el.innerHTML = list.map((txt, i) => `
-        <div class="r-step">
-          <span class="r-num">${toPersianNum(i + 1)}</span>
-          <span>${txt}</span>
-        </div>
-      `).join('');
+      if (el) {
+        if (list.length === 0) {
+          el.innerHTML = `<div class="r-step" style="color:var(--text-muted);">محصولی برای این نوبت انتخاب نشده است.</div>`;
+        } else {
+          el.innerHTML = list.map((txt, i) => `
+            <div class="r-step">
+              <span class="r-num">${toPersianNum(i + 1)}</span>
+              <span>${txt}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      const notesEl = document.getElementById('routineNotesWrap');
+      if (notesEl) {
+        notesEl.innerHTML = schedule.specialNotes.length > 0
+          ? `<div class="routine-note-box">${schedule.specialNotes.join('<br/>')}</div>`
+          : '';
+      }
     }
 
-    function switchRoutineTab(tab, el) {
+    function switchRoutineTab(tab) {
+      SFX.tab();
       activeRoutineTab = tab;
-      document.querySelectorAll('.r-tab').forEach(btn => btn.classList.remove('active'));
-      if (el) el.classList.add('active');
-      renderRoutineSteps(buildRoutineSchedule());
+      refreshRoutineUI();
     }
 
     function toggleProduct(code) {
       if (selectedCodes.has(code)) {
         selectedCodes.delete(code);
+        SFX.deselect();
       } else {
         selectedCodes.add(code);
+        SFX.select(1);
       }
       const card = document.getElementById(`card-${code}`);
       if (card) card.classList.toggle('checked', selectedCodes.has(code));
       updateSelectedBadge();
+      refreshRoutineUI();
     }
 
     function updateSelectedBadge() {
@@ -1890,9 +2826,15 @@
       });
 
       const concernsStr = answers.concerns.map(c => CONCERN_LABELS[c]).join('، ');
-      const lines = selectedList.map((item, idx) => `${toPersianNum(idx + 1)}. ${item.title} (کد ${item.code})`).join('\n');
+      const safetyLine = answers.safety && answers.safety !== 'safe'
+        ? `\n• شرایط خاص: ${SAFETY_LABELS[answers.safety]}`
+        : '';
+      const lines = selectedList.map((item, idx) => {
+        const volPart = item.vol ? ` — ${item.vol}` : '';
+        return `${toPersianNum(idx + 1)}. ${item.title}${volPart} (کد ${item.code})`;
+      }).join('\n');
 
-      return `سلام وقتتون بخیر 🌿\nآزمون مشاوره هوشمند پوست رو انجام دادم و برای استعلام قیمت و ثبت سفارش این محصولات پیام می‌دم:\n\n📋 خلاصه تحلیل پوست من:\n• تیپ پوستی: ${SKIN_LABELS[answers.skinType]}\n• اولویت‌ها: ${concernsStr}\n• سطح روتین: ${BUDGET_LABELS[answers.budget]}\n\n🛍️ محصولات انتخابی من:\n${lines}\n\nلطفاً قیمت و شرایط ثبت سفارش این موارد رو بفرمایید. ممنونم 🙏`;
+      return `سلام وقتتون بخیر 🌿\nآزمون مشاوره هوشمند پوست رو انجام دادم و برای استعلام قیمت و ثبت سفارش این محصولات پیام می‌دم:\n\n📋 خلاصه تحلیل پوست من:\n• تیپ پوستی: ${SKIN_LABELS[answers.skinType]}\n• رده سنی: ${AGE_LABELS[answers.age]}\n• اولویت‌ها: ${concernsStr}\n• سطح روتین: ${BUDGET_LABELS[answers.budget]}${safetyLine}\n\n🛍️ محصولات انتخابی من:\n${lines}\n\nلطفاً قیمت و شرایط ثبت سفارش این موارد رو بفرمایید. ممنونم 🙏`;
     }
 
     function copyTextToClipboard(text) {
@@ -1916,6 +2858,7 @@
 
     function openEitaaOrder() {
       if (selectedCodes.size === 0) return;
+      SFX.cta();
       const msg = buildOrderMessage();
       copyTextToClipboard(msg);
       showToast('متن سفارش آماده کپی شد ✓');
@@ -1927,20 +2870,25 @@
     }
 
     function copyOrderText() {
+      SFX.cta();
       const msg = buildOrderMessage();
       copyTextToClipboard(msg);
       showToast('متن مجدداً کپی شد ✓');
     }
 
     function closeModal() {
+      SFX.back();
       document.getElementById('eitaaModal').classList.remove('open');
     }
 
     function restartQuiz() {
+      SFX.back();
       answers = {
         skinType: null,
         concerns: [],
         age: null,
+        makeupHabit: null,
+        sunTint: null,
         sunscreenPref: null,
         safety: null,
         budget: null,
@@ -1956,8 +2904,11 @@
       t.textContent = text;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
     }
+
+    // Boot sound icon state
+    updateSoundBtnUI();
   </script>
 </body>
 </html>

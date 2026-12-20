@@ -1,0 +1,26 @@
+{
+  "name": "دستیار پاسخ‌دهی مشاور پوست",
+  "short_name": "دستیار فروش",
+  "description": "تحلیل پیام مشتری و تولید ۳ پیام آماده فروش با محاسبه خودکار قیمت (آفلاین)",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./reply.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F8",
+  "theme_color": "#5A3360",
+  "icons": [
+    {
+      "src": "./reply-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./reply-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
